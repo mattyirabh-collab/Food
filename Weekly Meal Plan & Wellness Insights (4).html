@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Weekly Meal Plan &amp; Wellness Insights</title>
+
+  <!-- Android / PWA Meta Tags -->
+  <meta name="theme-color" content="#0F1419" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Meal Plan" />
+  <meta name="description" content="Budget-friendly high-protein 7-day meal plan with week overview, consolidated grocery list, batch prep guide, and wellness insights. Zero mayo, cheese, eggs, yogurt, or tuna." />
+
+  <!-- Inline SVG App Icon & Web App Manifest for Android "Add to Home screen" -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230F1419'/%3E%3Ccircle cx='96' cy='96' r='64' fill='%23182622' stroke='%2334D399' stroke-width='8'/%3E%3Cpath d='M68 118c0-28 22-48 56-52-4 34-24 56-52 56-2 0-4-2-4-4z' fill='%2334D399'/%3E%3Cpath d='M68 118l24-24' stroke='%230F1419' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230F1419'/%3E%3Ccircle cx='96' cy='96' r='64' fill='%23182622' stroke='%2334D399' stroke-width='8'/%3E%3Cpath d='M68 118c0-28 22-48 56-52-4 34-24 56-52 56-2 0-4-2-4-4z' fill='%2334D399'/%3E%3Cpath d='M68 118l24-24' stroke='%230F1419' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Weekly%20Meal%20Plan%20%26%20Wellness%22%2C%22short_name%22%3A%22Meal%20Plan%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230F1419%22%2C%22theme_color%22%3A%22%230F1419%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20512%20512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230F1419%27%2F%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27256%27%2520r%3D%27170%27%2520fill%3D%27%2523182622%27%2520stroke%3D%27%252334D399%27%2520stroke-width%3D%2720%27%2F%253E%253Cpath%2520d%3D%27M180%20314c0-74%2058-128%20150-138-10%2092-64%20150-138%20150-7%200-12-5-12-12z%27%2520fill%3D%27%252334D399%27%2F%253E%253Cpath%2520d%3D%27M180%20314l64-64%27%2520stroke%3D%27%25230F1419%27%2520stroke-width%3D%2714%27%2520stroke-linecap%3D%27round%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              base: '#0F1419',
+              card: '#181F26',
+              elevated: '#212A34',
+              border: '#2A3542',
+            },
+            accent: {
+              emerald: '#34D399',
+              teal: '#10B981',
+              mint: '#052E22',
+              amber: '#F59E0B',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Roboto', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html, body {
+      background-color: #0F1419;
+      color: #F1F5F9;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .tap-card {
+      transition: transform 140ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    .tap-card:active {
+      transform: scale(0.985);
+    }
+    .bottom-nav {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .content-pad {
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+    .m3-pill-active {
+      background: rgba(52, 211, 153, 0.16);
+      color: #34D399;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .check-pop {
+      transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms ease, border-color 160ms ease;
+    }
+    .check-pop:active {
+      transform: scale(0.9);
+    }
+    #toast {
+      bottom: calc(5.25rem + env(safe-area-inset-bottom));
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    @keyframes spinIcon {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-anim {
+      animation: spinIcon 0.9s linear infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen bg-surface-base text-slate-100">
+
+  <div class="max-w-3xl mx-auto min-h-screen flex flex-col relative">
+
+    <!-- Sticky Material Top App Bar -->
+    <header class="sticky top-0 z-30 bg-surface-base/90 backdrop-blur-md border-b border-surface-border/70 px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
+            <i data-lucide="leaf" class="w-5 h-5 text-emerald-400"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 id="headerTitle" class="text-base sm:text-lg font-semibold tracking-tight text-slate-100 truncate">Weekly Meal Plan</h1>
+            <p id="syncStatusText" class="text-[11px] text-slate-400 font-medium truncate flex items-center gap-1.5">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-slate-500 shrink-0"></span>
+              <span id="syncLabel" class="truncate">Loading menu…</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="refreshSyncBtn" type="button" aria-label="Refresh from Google Sheet" title="Refresh live data"
+            class="min-w-[44px] min-h-[44px] px-2.5 rounded-full bg-surface-card hover:bg-surface-elevated border border-surface-border text-xs font-medium text-slate-200 flex items-center justify-center gap-1 transition">
+            <i id="refreshSyncIcon" data-lucide="refresh-cw" class="w-4 h-4 text-emerald-400"></i>
+            <span class="hidden sm:inline">Refresh</span>
+          </button>
+          <button id="headerActionBtn" type="button" aria-label="Reset current view"
+            class="min-h-[44px] px-3 rounded-full bg-surface-card hover:bg-surface-elevated border border-surface-border text-xs font-medium text-slate-200 flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span id="headerActionLabel">Reset Day</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="flex-1 px-4 pt-4 content-pad">
+
+      <!-- ==================== TAB 1: MEALS ==================== -->
+      <section id="view-meals" class="animate-view space-y-4">
+
+        <!-- Segmented Switch: Day Detail vs. All 7 Days Overview -->
+        <div class="bg-surface-card border border-surface-border rounded-2xl p-1 grid grid-cols-2 gap-1" role="tablist" aria-label="Meal plan view mode">
+          <button type="button" id="mealsModeDay" data-meals-mode="day"
+            class="min-h-[46px] rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-emerald-500/15 text-emerald-300">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            <span>Day View</span>
+          </button>
+          <button type="button" id="mealsModeWeek" data-meals-mode="week"
+            class="min-h-[46px] rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>All 7 Days</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Day Selector Tabs (Always handy on Android!) -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1" role="tablist" aria-label="Days of the week" id="dayTabs"></div>
+
+        <!-- Meal-Type Pill Filter Bar (Works in BOTH Day View & All 7 Days Overview) -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1" role="tablist" aria-label="Filter by meal type" id="mealTypeFilterBar">
+          <button type="button" data-meal-filter="all" class="meal-filter-pill shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
+            <span>All</span>
+          </button>
+          <button type="button" data-meal-filter="Breakfast" class="meal-filter-pill shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
+            <i data-lucide="sunrise" class="w-3.5 h-3.5"></i>
+            <span>Breakfast</span>
+          </button>
+          <button type="button" data-meal-filter="Lunch" class="meal-filter-pill shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
+            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+            <span>Lunch</span>
+          </button>
+          <button type="button" data-meal-filter="Dinner" class="meal-filter-pill shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+            <span>Dinner</span>
+          </button>
+          <button type="button" data-meal-filter="Snack" class="meal-filter-pill shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
+            <i data-lucide="apple" class="w-3.5 h-3.5"></i>
+            <span>Snack</span>
+          </button>
+        </div>
+
+        <!-- ===== DAY DETAIL VIEW ===== -->
+        <div id="mealsDayPanel" class="space-y-4">
+          <!-- Selected Day KPI Card -->
+          <div class="bg-surface-card border border-surface-border rounded-3xl p-4 shadow-sm">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <p class="text-xs font-medium text-slate-400 uppercase tracking-wider" id="selectedDayLabel">Monday</p>
+                <div class="flex items-baseline gap-2 mt-0.5">
+                  <span class="text-2xl font-bold text-slate-100" id="dayProteinLogged">0</span>
+                  <span class="text-sm text-slate-400">/ <span id="dayProteinTotal">130</span>g protein</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span id="dayMealBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                  0/4 done
+                </span>
+                <p class="text-xs text-slate-400 mt-1">
+                  <span id="dayCalLogged">0</span> / <span id="dayCalTotal">1,710</span> kcal<span id="dayFiberWrap"> · <span id="dayFiberTotal">30</span>g fiber</span>
+                </p>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-elevated overflow-hidden">
+              <div id="dayProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-surface-border/70 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                Week progress: <strong class="text-slate-200 font-semibold" id="weekProgressText">0/28 meals</strong>
+              </span>
+              <span class="text-emerald-400 font-medium" id="weekProgressPct">0%</span>
+            </div>
+          </div>
+
+          <!-- Daily Meal Cards List -->
+          <div id="mealList" class="space-y-3"></div>
+        </div>
+
+        <!-- ===== ALL 7 DAYS OVERVIEW ===== -->
+        <div id="mealsWeekPanel" class="hidden space-y-3">
+          <div class="bg-surface-card border border-surface-border rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-base font-semibold text-slate-100">Every Day Overview</h2>
+                <span id="overviewFilterBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">All meals</span>
+              </div>
+              <p id="overviewSubtitle" class="text-xs text-slate-400 mt-0.5">Tap any day card to jump straight into its full details &amp; prep notes.</p>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-bold text-emerald-400" id="overviewWeekAvg">~132g P/day</div>
+              <div class="text-[11px] text-slate-400" id="overviewWeekCal">~1,679 kcal/day</div>
+            </div>
+          </div>
+
+          <!-- Responsive Grid: 1 col mobile, 2 cols tablet/desktop -->
+          <div id="weekOverviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Budget Staple Reuse Banner -->
+        <div class="bg-surface-card/70 border border-dashed border-surface-border rounded-2xl p-3.5 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="piggy-bank" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div class="text-xs text-slate-300 leading-relaxed">
+            <span class="font-semibold text-slate-100">High-overlap budget plan:</span>
+            All 28 meals share one core list—chicken breast, ground turkey, black beans, oats, protein powder, brown rice, sweet potatoes, tortillas, and everyday produce. Zero mayo, cheese, eggs, yogurt, or tuna.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: GROCERY & PREP ==================== -->
+      <section id="view-grocery" class="hidden animate-view space-y-4">
+
+        <!-- Sub-section Segmented Switch -->
+        <div class="bg-surface-card border border-surface-border rounded-2xl p-1 grid grid-cols-2 gap-1" role="tablist" aria-label="Grocery and prep sections">
+          <button type="button" id="subTabGrocery" data-subtab="grocery"
+            class="min-h-[48px] rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 bg-emerald-500/15 text-emerald-300">
+            <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+            <span>Grocery List</span>
+            <span id="groceryCountPill" class="text-[11px] px-1.5 py-0.5 rounded-full bg-surface-base/60 text-emerald-300">0/0</span>
+          </button>
+          <button type="button" id="subTabPrep" data-subtab="prep"
+            class="min-h-[48px] rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-400 hover:text-slate-200">
+            <i data-lucide="timer" class="w-4 h-4"></i>
+            <span>Batch Prep</span>
+            <span id="prepCountPill" class="text-[11px] px-1.5 py-0.5 rounded-full bg-surface-elevated text-slate-300">0/0</span>
+          </button>
+        </div>
+
+        <!-- Grocery List Panel -->
+        <div id="panelGrocery" class="space-y-4">
+          <div class="bg-surface-card/80 border border-surface-border rounded-2xl px-3.5 py-2.5 text-xs text-slate-300 flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="grocerySyncNote">Consolidated weekly quantities and reuse notes synced with your Google Sheet.</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex gap-2" id="groceryFilterChips">
+              <button type="button" data-filter="all" class="filter-chip min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition bg-emerald-500/15 text-emerald-300 border-emerald-500/30">All</button>
+              <button type="button" data-filter="remaining" class="filter-chip min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition bg-surface-card text-slate-300 border-surface-border">To Buy</button>
+              <button type="button" data-filter="checked" class="filter-chip min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition bg-surface-card text-slate-300 border-surface-border">In Cart</button>
+            </div>
+            <button type="button" id="clearGroceryBtn" class="min-h-[40px] px-3 rounded-full text-xs font-medium text-slate-400 hover:text-slate-200 hover:bg-surface-card transition">
+              Uncheck all
+            </button>
+          </div>
+
+          <div id="groceryCategories" class="space-y-3"></div>
+        </div>
+
+        <!-- Batch Prep Panel -->
+        <div id="panelPrep" class="hidden space-y-3">
+          <div class="bg-surface-card border border-surface-border rounded-3xl p-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-semibold text-slate-100">Sunday 90-Min Batch Prep</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Cook core staples once, remix flavors Mon–Sun.</p>
+              </div>
+              <button type="button" id="resetPrepBtn" class="min-h-[40px] px-3 rounded-full text-xs font-medium bg-surface-elevated text-slate-300 hover:text-white transition">
+                Reset
+              </button>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden mt-3">
+              <div id="prepProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="prepSteps" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: INSIGHTS ==================== -->
+      <section id="view-insights" class="hidden animate-view space-y-4">
+
+        <!-- 30-30-30 Daily Anchor Banner -->
+        <div class="bg-gradient-to-br from-[#132A23] to-surface-card border border-emerald-500/30 rounded-3xl p-4">
+          <div class="flex items-center gap-2 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-2">
+            <i data-lucide="target" class="w-4 h-4"></i>
+            Evidence-Based Anchor: 30-30-30
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            From the 2025 PMC narrative review on weight management and cardiometabolic health, pairing protein, fiber, and daily movement helps blunt hunger and preserve lean tissue.
+          </p>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-surface-base/60 border border-surface-border/70 rounded-2xl p-2.5 text-center">
+              <div class="text-lg font-bold text-emerald-400">&ge;30g</div>
+              <div class="text-[11px] text-slate-400">protein / meal</div>
+            </div>
+            <div class="bg-surface-base/60 border border-surface-border/70 rounded-2xl p-2.5 text-center">
+              <div class="text-lg font-bold text-amber-400">&ge;30g</div>
+              <div class="text-[11px] text-slate-400">fiber / day</div>
+            </div>
+            <div class="bg-surface-base/60 border border-surface-border/70 rounded-2xl p-2.5 text-center">
+              <div class="text-lg font-bold text-sky-400">&ge;30m</div>
+              <div class="text-[11px] text-slate-400">activity / day</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Protein Target Calculator -->
+        <div class="bg-surface-card border border-surface-border rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+              <i data-lucide="calculator" class="w-4 h-4 text-emerald-400"></i>
+              Daily Protein Target
+            </h2>
+            <div class="inline-flex bg-surface-elevated rounded-full p-0.5 border border-surface-border">
+              <button type="button" id="unitLbs" class="unit-btn min-h-[34px] px-3 rounded-full text-xs font-semibold transition bg-emerald-500 text-slate-950">lbs</button>
+              <button type="button" id="unitKg" class="unit-btn min-h-[34px] px-3 rounded-full text-xs font-semibold transition text-slate-300">kg</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block">
+              <span class="text-xs text-slate-400 block mb-1">Body weight (<span id="weightUnitText">lbs</span>)</span>
+              <input id="weightInput" type="number" inputmode="decimal" min="30" max="500" value="165"
+                class="w-full min-h-[48px] px-3.5 rounded-2xl bg-surface-elevated border border-surface-border text-slate-100 text-base font-medium focus:outline-none focus:border-emerald-400" />
+            </label>
+            <label class="block">
+              <span class="text-xs text-slate-400 block mb-1">Training focus</span>
+              <select id="goalSelect"
+                class="w-full min-h-[48px] px-3 rounded-2xl bg-surface-elevated border border-surface-border text-slate-100 text-sm font-medium focus:outline-none focus:border-emerald-400">
+                <option value="loss">Weight loss (1.2–1.6 g/kg)</option>
+                <option value="strength">Strength + fat loss (1.4–1.6 g/kg)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div class="bg-surface-elevated/70 border border-surface-border rounded-2xl p-3">
+              <p class="text-[11px] text-slate-400 uppercase tracking-wider">Daily Range</p>
+              <p class="text-xl font-bold text-emerald-400 mt-0.5" id="calcDailyRange">90–120 g</p>
+            </div>
+            <div class="bg-surface-elevated/70 border border-surface-border rounded-2xl p-3">
+              <p class="text-[11px] text-slate-400 uppercase tracking-wider">Per Meal (&divide;4)</p>
+              <p class="text-xl font-bold text-slate-100 mt-0.5" id="calcPerMeal">23–30 g</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            If BMI &ge;30, clinicians often use ideal or adjusted body weight so targets stay practical. Healthy adults without kidney disease tolerate these ranges well.
+          </p>
+        </div>
+
+        <!-- Protein Distribution Chart -->
+        <div class="bg-surface-card border border-surface-border rounded-3xl p-4">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <h2 class="text-base font-semibold text-slate-100">Even Spread vs. Skewed Day</h2>
+              <p class="text-xs text-slate-400">Illustrative comparison (~132 g vs. ~110 g total protein)</p>
+            </div>
+          </div>
+          <div class="relative h-56 w-full mt-2">
+            <canvas id="proteinChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Research Cards -->
+        <div class="space-y-3" id="researchCards"></div>
+
+        <!-- Flavor Swap Cheat Sheet -->
+        <div class="bg-surface-card border border-surface-border rounded-3xl p-4">
+          <h2 class="text-base font-semibold text-slate-100 mb-3 flex items-center gap-2">
+            <i data-lucide="replace" class="w-4 h-4 text-amber-400"></i>
+            Zero-Dairy / Egg-Free Swap Guide
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="bg-surface-elevated/70 border border-surface-border rounded-2xl p-3">
+              <div class="text-rose-300 font-semibold line-through decoration-rose-400/70">Mayo</div>
+              <div class="text-slate-200 mt-1">Mashed avocado + lime juice, hummus, or Dijon–olive oil whisk</div>
+            </div>
+            <div class="bg-surface-elevated/70 border border-surface-border rounded-2xl p-3">
+              <div class="text-rose-300 font-semibold line-through decoration-rose-400/70">Cheese</div>
+              <div class="text-slate-200 mt-1">Sliced avocado, warm hummus drizzle, or bold spice blends</div>
+            </div>
+            <div class="bg-surface-elevated/70 border border-surface-border rounded-2xl p-3">
+              <div class="text-rose-300 font-semibold line-through decoration-rose-400/70">Eggs</div>
+              <div class="text-slate-200 mt-1">Turkey wraps, chicken–sweet potato hash, protein oats, or PB smoothies</div>
+            </div>
+            <div class="bg-surface-elevated/70 border border-surface-border rounded-2xl p-3">
+              <div class="text-rose-300 font-semibold line-through decoration-rose-400/70">Yogurt</div>
+              <div class="text-slate-200 mt-1">Unsweetened almond milk + dairy-free protein powder</div>
+            </div>
+            <div class="bg-surface-elevated/70 border border-surface-border rounded-2xl p-3 sm:col-span-2">
+              <div class="text-rose-300 font-semibold line-through decoration-rose-400/70">Tuna</div>
+              <div class="text-slate-200 mt-1">Shredded chicken breast, seasoned lean ground turkey, or black beans</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Native Android App Feel) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-surface-card/95 backdrop-blur-lg border-t border-surface-border bottom-nav" aria-label="Main navigation">
+      <div class="max-w-3xl mx-auto grid grid-cols-3 px-2 pt-1.5">
+        <button type="button" data-tab="meals" class="nav-btn min-h-[56px] flex flex-col items-center justify-center gap-1 rounded-2xl transition">
+          <span class="nav-pill px-5 py-1 rounded-full flex items-center justify-center transition">
+            <i data-lucide="utensils" class="w-5 h-5"></i>
+          </span>
+          <span class="text-[11px] font-semibold">Meals</span>
+        </button>
+        <button type="button" data-tab="grocery" class="nav-btn min-h-[56px] flex flex-col items-center justify-center gap-1 rounded-2xl transition">
+          <span class="nav-pill px-5 py-1 rounded-full flex items-center justify-center transition">
+            <i data-lucide="check-square" class="w-5 h-5"></i>
+          </span>
+          <span class="text-[11px] font-semibold">Grocery</span>
+        </button>
+        <button type="button" data-tab="insights" class="nav-btn min-h-[56px] flex flex-col items-center justify-center gap-1 rounded-2xl transition">
+          <span class="nav-pill px-5 py-1 rounded-full flex items-center justify-center transition">
+            <i data-lucide="flask-conical" class="w-5 h-5"></i>
+          </span>
+          <span class="text-[11px] font-semibold">Insights</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 bg-slate-800/95 text-slate-100 border border-slate-600/70 px-4 py-2.5 rounded-full text-xs font-medium shadow-lg whitespace-nowrap"></div>
+
+  <!-- Custom In-Page Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-sm bg-surface-card border border-surface-border rounded-3xl p-5 shadow-2xl space-y-4">
+      <div>
+        <h3 id="modalTitle" class="text-base font-semibold text-slate-100">Confirm action</h3>
+        <p id="modalBody" class="text-sm text-slate-300 mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="modalCancel" class="min-h-[44px] px-4 rounded-full text-sm font-medium text-slate-300 hover:bg-surface-elevated transition">Cancel</button>
+        <button type="button" id="modalConfirm" class="min-h-[44px] px-5 rounded-full text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // HIGH-OVERLAP BUDGET MEAL PLAN — ZERO MAYO, CHEESE, EGGS, YOGURT, OR TUNA
+    // Every single ingredient maps 1-to-1 to GROCERY_CATEGORIES below.
+    // =========================================================================
+    const DAYS = [
+      { id: 'mon', short: 'Mon', name: 'Monday' },
+      { id: 'tue', short: 'Tue', name: 'Tuesday' },
+      { id: 'wed', short: 'Wed', name: 'Wednesday' },
+      { id: 'thu', short: 'Thu', name: 'Thursday' },
+      { id: 'fri', short: 'Fri', name: 'Friday' },
+      { id: 'sat', short: 'Sat', name: 'Saturday' },
+      { id: 'sun', short: 'Sun', name: 'Sunday' }
+    ];
+
+    const MEAL_PLAN = {
+      mon: [
+        {
+          id: 'mon-b', type: 'Breakfast', title: 'Peanut Butter Banana Protein Oats',
+          protein: 33, calories: 425, fiber: 8, swap: 'Almond milk + powder',
+          details: 'Rolled oats cooked in unsweetened almond milk, stirred with 1 scoop protein powder, ½ sliced banana, 1 tbsp peanut butter, and cinnamon.',
+          prep: 'Microwave oats 2 min; let cool 30 sec before stirring in protein powder.'
+        },
+        {
+          id: 'mon-l', type: 'Lunch', title: 'Lemon-Dijon Chicken & Brown Rice Bowl',
+          protein: 39, calories: 490, fiber: 7, swap: 'Olive oil–Dijon',
+          details: 'Batch-prepped chicken breast over brown rice, steamed broccoli, and baby spinach dressed with olive oil, lemon juice, Dijon mustard, and garlic powder.',
+          prep: 'Drizzle lemon–Dijon dressing right before eating to keep spinach crisp.'
+        },
+        {
+          id: 'mon-d', type: 'Dinner', title: 'Turkey Taco Skillet & Sweet Potato',
+          protein: 38, calories: 510, fiber: 10, swap: 'Avocado + salsa',
+          details: 'Lean ground turkey simmered with black beans, bell pepper, onion, chunky salsa, chili powder, and cumin; served with roasted sweet potato, avocado, and lime.',
+          prep: 'Use Sunday’s batch-cooked turkey mix and roasted sweet potato cubes.'
+        },
+        {
+          id: 'mon-s', type: 'Snack', title: 'Apple Slices & PB + Half Protein Shake',
+          protein: 20, calories: 285, fiber: 5, swap: 'Nut butter + shake',
+          details: '1 crisp apple sliced with 1 tbsp peanut butter plus ½ scoop protein powder shaken with cold unsweetened almond milk.',
+          prep: 'Takes 1 minute—keep a shaker bottle ready for afternoons.'
+        }
+      ],
+      tue: [
+        {
+          id: 'tue-b', type: 'Breakfast', title: 'Turkey, Avocado & Salsa Breakfast Wrap',
+          protein: 35, calories: 430, fiber: 9, swap: 'Avocado + salsa',
+          details: 'Whole-wheat tortilla loaded with seasoned ground turkey, baby spinach, mashed avocado with lime juice, chunky salsa, and garlic powder.',
+          prep: 'Warm tortilla 15 sec; mash avocado right on the wrap before rolling.'
+        },
+        {
+          id: 'tue-l', type: 'Lunch', title: 'Hummus-Dijon Chicken Crunch Wrap',
+          protein: 37, calories: 445, fiber: 8, swap: 'Hummus (no mayo)',
+          details: 'Shredded chicken breast mixed with hummus, Dijon mustard, lemon juice, and grated carrots wrapped with baby spinach inside a whole-wheat tortilla.',
+          prep: 'Hummus replaces mayo for creamy texture with extra fiber.'
+        },
+        {
+          id: 'tue-d', type: 'Dinner', title: 'Garlic-Paprika Chicken & Broccoli Rice',
+          protein: 40, calories: 495, fiber: 7, swap: 'Olive oil–lemon',
+          details: 'Seasoned chicken breast over brown rice with roasted broccoli and carrots, tossed with olive oil, smoked paprika, garlic, lemon, and black pepper.',
+          prep: 'Reheat batch chicken and rice; roast fresh broccoli 12 min at 400°F.'
+        },
+        {
+          id: 'tue-s', type: 'Snack', title: 'Peanut Butter Banana Protein Smoothie',
+          protein: 23, calories: 275, fiber: 4, swap: 'Almond milk shake',
+          details: '1 scoop protein powder blended with unsweetened almond milk, ½ frozen banana, 1 tbsp peanut butter, cinnamon, and ice.',
+          prep: 'Ideal post-workout recovery shake in 60 seconds.'
+        }
+      ],
+      wed: [
+        {
+          id: 'wed-b', type: 'Breakfast', title: 'Cinnamon Apple Protein Oatmeal',
+          protein: 33, calories: 420, fiber: 8, swap: 'Dairy-free oats',
+          details: 'Rolled oats cooked in unsweetened almond milk with ½ diced apple, cinnamon, 1 scoop protein powder, and 1 tbsp peanut butter.',
+          prep: 'Microwave diced apple with the oats so it softens like pie filling.'
+        },
+        {
+          id: 'wed-l', type: 'Lunch', title: 'Turkey & Black Bean Fiesta Bowl',
+          protein: 39, calories: 505, fiber: 11, swap: 'Salsa + avocado',
+          details: 'Leftover ground turkey taco mix and black beans over brown rice with diced bell pepper, onion, chunky salsa, sliced avocado, lime, and cumin.',
+          prep: 'Zero stovetop cooking—ready straight from meal-prep containers.'
+        },
+        {
+          id: 'wed-d', type: 'Dinner', title: 'Sheet-Pan Lemon Chicken & Sweet Potato',
+          protein: 38, calories: 480, fiber: 7, swap: 'Lemon–garlic oil',
+          details: 'Chicken breast roasted on one pan with cubed sweet potato, bell pepper, and onion coated in olive oil, garlic, lemon juice, and black pepper.',
+          prep: 'One parchment-lined sheet pan means 1-minute cleanup.'
+        },
+        {
+          id: 'wed-s', type: 'Snack', title: 'Hummus, Carrots & Half Protein Shake',
+          protein: 18, calories: 250, fiber: 6, swap: 'Hummus dip',
+          details: '2 tbsp classic hummus with crisp carrot sticks plus ½ scoop protein powder shaken with unsweetened almond milk.',
+          prep: 'Keep pre-cut carrots in cold water so they stay snappy all week.'
+        }
+      ],
+      thu: [
+        {
+          id: 'thu-b', type: 'Breakfast', title: 'Chicken & Sweet Potato Skillet Hash',
+          protein: 36, calories: 420, fiber: 7, swap: 'Salsa + spices',
+          details: 'Diced chicken breast warmed in olive oil with batch-roasted sweet potato, bell pepper, onion, baby spinach, smoked paprika, and chunky salsa.',
+          prep: 'Heat 2–3 min in a skillet until edges crisp up slightly.'
+        },
+        {
+          id: 'thu-l', type: 'Lunch', title: 'Turkey, Black Bean & Avocado Rice Bowl',
+          protein: 38, calories: 495, fiber: 10, swap: 'Avocado + Dijon',
+          details: 'Seasoned ground turkey, black beans, brown rice, and baby spinach topped with mashed avocado, lime juice, Dijon mustard, and a drizzle of olive oil.',
+          prep: 'Fast assembly using batch-cooked turkey, pantry beans, and brown rice.'
+        },
+        {
+          id: 'thu-d', type: 'Dinner', title: 'Spiced Turkey Soft Tacos & Roasted Carrots',
+          protein: 39, calories: 500, fiber: 9, swap: 'Salsa + lime',
+          details: 'Warm whole-wheat tortillas filled with ground turkey, bell pepper, onion, chunky salsa, chili powder, and garlic, paired with roasted carrots.',
+          prep: 'Toast tortillas dry in a hot skillet 20 sec per side for extra flavor.'
+        },
+        {
+          id: 'thu-s', type: 'Snack', title: 'Banana PB Oats Protein Shake',
+          protein: 24, calories: 290, fiber: 5, swap: 'Almond milk shake',
+          details: '1 scoop protein powder blended with unsweetened almond milk, ½ frozen banana, 1 tbsp peanut butter, and 2 tbsp rolled oats.',
+          prep: 'Adding raw oats thickens the shake naturally without yogurt.'
+        }
+      ],
+      fri: [
+        {
+          id: 'fri-b', type: 'Breakfast', title: 'PB Banana Spinach Power Smoothie',
+          protein: 34, calories: 420, fiber: 7, swap: 'Almond milk base',
+          details: '1.5 scoops protein powder blended with unsweetened almond milk, 1 frozen banana, 1 tbsp peanut butter, a big handful of baby spinach, and cinnamon.',
+          prep: 'Blend spinach + almond milk first for a completely smooth texture.'
+        },
+        {
+          id: 'fri-l', type: 'Lunch', title: 'Hummus-Chicken & Carrot Wrap',
+          protein: 38, calories: 460, fiber: 8, swap: 'Hummus + Dijon',
+          details: 'Whole-wheat tortilla spread with classic hummus and Dijon mustard, stuffed with sliced chicken breast, shredded carrots, baby spinach, and lemon.',
+          prep: 'Wrap tightly in foil or parchment for an easy grab-and-go Friday lunch.'
+        },
+        {
+          id: 'fri-d', type: 'Dinner', title: 'One-Pan Turkey, Broccoli & Sweet Potato',
+          protein: 39, calories: 495, fiber: 8, swap: 'Olive oil–cumin',
+          details: 'Browned ground turkey tossed with roasted sweet potato, broccoli florets, diced onion, garlic, olive oil, cumin, and black pepper.',
+          prep: 'Comforting skillet dinner that clears out the week’s remaining veggies.'
+        },
+        {
+          id: 'fri-s', type: 'Snack', title: 'Apple Slices & PB + Half Protein Shake',
+          protein: 20, calories: 275, fiber: 5, swap: 'Nut butter + shake',
+          details: '1 apple sliced with 1 tbsp peanut butter plus ½ scoop protein powder mixed with cold unsweetened almond milk.',
+          prep: 'Crunchy, sweet-savory afternoon snack to prevent late-night cravings.'
+        }
+      ],
+      sat: [
+        {
+          id: 'sat-b', type: 'Breakfast', title: 'Warm PB-Banana Protein Oatmeal',
+          protein: 33, calories: 425, fiber: 8, swap: 'Almond milk + powder',
+          details: 'Stovetop rolled oats in unsweetened almond milk topped with 1 scoop protein powder, ½ sliced banana, 1 tbsp peanut butter, and cinnamon.',
+          prep: 'Simmer slowly on the weekend for an extra creamy bowl.'
+        },
+        {
+          id: 'sat-l', type: 'Lunch', title: 'Avocado-Dijon Chicken Wrap & Carrot Sticks',
+          protein: 37, calories: 465, fiber: 9, swap: 'Avocado + Dijon',
+          details: 'Shredded chicken breast mashed with avocado, Dijon mustard, lemon juice, and finely diced onion inside a tortilla with baby spinach; served with carrot sticks.',
+          prep: 'Bright, creamy, and 100% mayo-free.'
+        },
+        {
+          id: 'sat-d', type: 'Dinner', title: 'Sheet-Pan Chicken Fajita Bowls',
+          protein: 40, calories: 515, fiber: 10, swap: 'Avocado + salsa',
+          details: 'Sliced chicken breast, bell peppers, and onions roasted with chili powder, cumin, and olive oil over brown rice, black beans, salsa, avocado, and lime.',
+          prep: 'Roast at 425°F for 18 min; squeeze fresh lime over everything.'
+        },
+        {
+          id: 'sat-s', type: 'Snack', title: 'No-Bake PB Oat Protein Bites & Apple',
+          protein: 20, calories: 285, fiber: 5, swap: 'PB + oats',
+          details: '2 bite-sized balls rolled from oats, peanut butter, ½ scoop protein powder, almond milk, and cinnamon, paired with ½ sliced apple.',
+          prep: 'Keep extra bites chilled in the fridge for quick sweet cravings.'
+        }
+      ],
+      sun: [
+        {
+          id: 'sun-b', type: 'Breakfast', title: 'Turkey, Spinach & Sweet Potato Hash',
+          protein: 36, calories: 430, fiber: 7, swap: 'Salsa + garlic',
+          details: 'Ground turkey sautéed with diced sweet potato, bell pepper, onion, baby spinach, minced garlic, olive oil, and topped with chunky salsa.',
+          prep: 'Great hearty breakfast before starting Sunday batch prep.'
+        },
+        {
+          id: 'sun-l', type: 'Lunch', title: 'Lemon-Hummus Chicken & Rice Plate',
+          protein: 39, calories: 485, fiber: 8, swap: 'Hummus + lemon',
+          details: 'Sliced chicken breast over brown rice with roasted carrots and broccoli, served with a big scoop of classic hummus, lemon juice, and garlic powder.',
+          prep: 'Uses remaining batch-prepped chicken, grains, and veggies.'
+        },
+        {
+          id: 'sun-d', type: 'Dinner', title: 'Black Bean, Turkey & Avocado Warm Bowls',
+          protein: 39, calories: 500, fiber: 11, swap: 'Avocado + lime',
+          details: 'Warm brown rice and cumin-spiced black beans topped with lean ground turkey, baby spinach, chunky salsa, sliced avocado, and fresh lime.',
+          prep: 'Low-effort Sunday night dinner so the kitchen stays clean after prep.'
+        },
+        {
+          id: 'sun-s', type: 'Snack', title: 'Hummus, Bell Pepper & Carrots + Shake',
+          protein: 25, calories: 290, fiber: 6, swap: 'Hummus + shake',
+          details: '2 tbsp hummus with bell pepper and carrot sticks plus 1 scoop protein powder shaken with cold unsweetened almond milk.',
+          prep: 'Finish off remaining produce sticks before Monday’s fresh week.'
+        }
+      ]
+    };
+
+    // Consolidated 1-to-1 weekly grocery list — zero missing, zero orphan items
+    const GROCERY_CATEGORIES = [
+      {
+        id: 'proteins', name: 'Proteins', icon: 'flame', color: 'text-amber-400',
+        items: [
+          { id: 'g-pr1', name: 'Chicken breast (boneless, skinless)', qty: '5.5 lb', reuse: '9 meals: Mon L, Tue L/D, Wed D, Thu B, Fri L, Sat L/D, Sun L' },
+          { id: 'g-pr2', name: 'Lean ground turkey (93%)', qty: '3.25 lb', reuse: '8 meals: Mon D, Tue B, Wed L, Thu L/D, Fri D, Sun B/D' },
+          { id: 'g-pr4', name: 'Black beans (15 oz cans, low sodium)', qty: '4 cans', reuse: '5 meals: Mon D, Wed L, Thu L, Sat D, Sun D' },
+          { id: 'g-pr5', name: 'Dairy-free / plant protein powder', qty: '1 tub (~14 scoops)', reuse: '11 breakfasts & snacks (Mon–Sun)' }
+        ]
+      },
+      {
+        id: 'produce', name: 'Produce', icon: 'carrot', color: 'text-emerald-400',
+        items: [
+          { id: 'g-p1', name: 'Baby spinach (large tubs/bags)', qty: '2 tubs (20 oz total)', reuse: '9 meals: Mon L, Tue B/L, Thu B/L, Fri B/L, Sat L, Sun B/D' },
+          { id: 'g-p2', name: 'Sweet potatoes', qty: '5 large (~3.5 lb)', reuse: '5 meals: Mon D, Wed D, Thu B, Fri D, Sun B' },
+          { id: 'g-p3', name: 'Bell peppers (mixed colors)', qty: '6 medium', reuse: '7 meals: Mon D, Wed L/D, Thu B/D, Sat D, Sun B/S' },
+          { id: 'g-p4', name: 'Yellow & red onions', qty: '4 medium', reuse: '8 meals: Mon D, Wed L/D, Thu B/D, Fri D, Sat L/D, Sun B' },
+          { id: 'g-p5', name: 'Broccoli crowns', qty: '2.5 lb', reuse: '4 meals: Mon L, Tue D, Fri D, Sun L' },
+          { id: 'g-p6', name: 'Carrots (whole or pre-cut)', qty: '2 lb bag', reuse: '7 meals: Tue L/D, Wed S, Thu D, Fri L, Sat L, Sun L/S' },
+          { id: 'g-p7', name: 'Avocados', qty: '5 medium', reuse: '7 meals: Mon D, Tue B, Wed L, Thu L, Sat L/D, Sun D' },
+          { id: 'g-p8', name: 'Bananas (freeze half for shakes)', qty: '4 medium', reuse: '5 breakfasts & snacks: Mon B, Tue S, Thu S, Fri B, Sat B' },
+          { id: 'g-p9', name: 'Apples (crisp variety)', qty: '4 medium', reuse: '4 breakfasts & snacks: Mon S, Wed B, Fri S, Sat S' },
+          { id: 'g-p10', name: 'Lemons', qty: '3', reuse: '6 meals: Mon L, Tue L/D, Wed D, Fri L, Sat L, Sun L' },
+          { id: 'g-p11', name: 'Limes', qty: '4', reuse: '6 meals: Mon D, Tue B, Wed L, Thu L, Sat D, Sun D' },
+          { id: 'g-p12', name: 'Fresh garlic', qty: '1 bulb', reuse: 'Dinners & hashes (Tue–Fri, Sun)' }
+        ]
+      },
+      {
+        id: 'pantry', name: 'Pantry & Grains', icon: 'package', color: 'text-sky-400',
+        items: [
+          { id: 'g-pa1', name: 'Rolled oats', qty: '1 canister (42 oz)', reuse: '5 meals: Mon B, Wed B, Thu S, Sat B/S' },
+          { id: 'g-pa2', name: 'Brown rice (dry)', qty: '1 bag (2 lb)', reuse: '8 lunches & dinners across Mon–Sun' },
+          { id: 'g-pa3', name: 'Whole-wheat high-fiber tortillas', qty: '1 pack (10–12 ct)', reuse: '5 meals: Tue B/L, Thu D, Fri L, Sat L' },
+          { id: 'g-pa4', name: 'Unsweetened almond milk', qty: '1 half-gallon', reuse: 'All oats, smoothies & shakes (Mon–Sun)' },
+          { id: 'g-pa5', name: 'Natural peanut butter', qty: '1 jar (16 oz)', reuse: '9 breakfasts & snacks (Mon–Sat)' }
+        ]
+      },
+      {
+        id: 'fats', name: 'Healthy Fats, Sauces & Spices', icon: 'droplets', color: 'text-teal-300',
+        items: [
+          { id: 'g-f1', name: 'Classic hummus', qty: '2 tubs (20 oz total)', reuse: '5 meals: Tue L, Wed S, Fri L, Sun L/S' },
+          { id: 'g-f2', name: 'Chunky tomato salsa', qty: '2 jars (32 oz total)', reuse: '8 meals: Mon D, Tue B, Wed L, Thu B/D, Sat D, Sun B/D' },
+          { id: 'g-f3', name: 'Dijon mustard', qty: '1 bottle', reuse: '5 meals: Mon L, Tue L, Thu L, Fri L, Sat L' },
+          { id: 'g-f4', name: 'Extra-virgin olive oil', qty: '1 bottle', reuse: 'Sheet pans, skillets & dressings (daily)' },
+          { id: 'g-f5', name: 'Spices: cumin, chili powder, smoked paprika', qty: 'Pantry check', reuse: 'Turkey taco mix, fajitas, hash & chicken' },
+          { id: 'g-f6', name: 'Spices: garlic powder, cinnamon, salt & pepper', qty: 'Pantry check', reuse: 'Oats, smoothies, chicken & veggies' }
+        ]
+      }
+    ];
+
+    // Rich built-in swap pool (5 options per meal type — STRICTLY zero mayo, cheese, eggs, yogurt, or tuna)
+    const SWAP_POOL = {
+      Breakfast: [
+        {
+          title: 'Maple-Cinnamon PB Protein Oats',
+          protein: 34, calories: 420, fiber: 8, swap: 'Almond milk + powder',
+          details: 'Rolled oats cooked in unsweetened almond milk with 1 scoop protein powder, 1 tbsp peanut butter, and cinnamon.',
+          prep: 'Cool oats 30 sec before stirring in protein powder for smooth texture.'
+        },
+        {
+          title: 'Turkey, Spinach & Salsa Breakfast Wrap',
+          protein: 35, calories: 430, fiber: 9, swap: 'Avocado + salsa',
+          details: 'Warm whole-wheat tortilla filled with lean ground turkey, baby spinach, mashed avocado, lime juice, and chunky salsa.',
+          prep: 'Great make-ahead grab-and-go morning wrap.'
+        },
+        {
+          title: 'Chicken & Sweet Potato Breakfast Hash',
+          protein: 36, calories: 425, fiber: 7, swap: 'Salsa + spices',
+          details: 'Diced chicken breast pan-warmed with roasted sweet potato, bell pepper, onion, baby spinach, and smoked paprika.',
+          prep: 'Reheat 2 min in a skillet and top with fresh salsa.'
+        },
+        {
+          title: 'Banana PB Spinach Protein Smoothie',
+          protein: 34, calories: 415, fiber: 7, swap: 'Almond milk shake',
+          details: '1.5 scoops protein powder blended with unsweetened almond milk, 1 frozen banana, 1 tbsp peanut butter, and spinach.',
+          prep: 'Blend spinach and milk first so it turns silky smooth.'
+        },
+        {
+          title: 'Apple-Cinnamon Oat Protein Bowl',
+          protein: 33, calories: 410, fiber: 8, swap: 'Dairy-free oats',
+          details: 'Rolled oats simmered with diced apple, cinnamon, unsweetened almond milk, 1 scoop protein powder, and 1 tbsp peanut butter.',
+          prep: 'Warm comfort breakfast ready in 3 minutes.'
+        }
+      ],
+      Lunch: [
+        {
+          title: 'Lemon-Dijon Chicken & Rice Bowl',
+          protein: 39, calories: 485, fiber: 7, swap: 'Olive oil–Dijon',
+          details: 'Sliced chicken breast over brown rice with steamed broccoli, baby spinach, olive oil, lemon juice, Dijon, and garlic powder.',
+          prep: 'Keep dressing separate until serving to preserve crunch.'
+        },
+        {
+          title: 'Hummus-Chicken & Carrot Crunch Wrap',
+          protein: 38, calories: 455, fiber: 8, swap: 'Hummus + Dijon',
+          details: 'Whole-wheat tortilla layered with classic hummus, Dijon mustard, shredded chicken, grated carrots, and baby spinach.',
+          prep: 'Wrap tightly in parchment for an easy midday lunch.'
+        },
+        {
+          title: 'Turkey & Black Bean Fiesta Bowl',
+          protein: 39, calories: 500, fiber: 11, swap: 'Avocado + salsa',
+          details: 'Seasoned lean ground turkey and black beans over brown rice with bell pepper, onion, salsa, sliced avocado, and lime.',
+          prep: 'Reheats cleanly in 2 minutes from meal-prep containers.'
+        },
+        {
+          title: 'Avocado-Dijon Chicken Salad Wrap',
+          protein: 37, calories: 465, fiber: 9, swap: 'Avocado + Dijon',
+          details: 'Shredded chicken mashed with avocado, Dijon mustard, lemon juice, and diced onion in a tortilla with baby spinach.',
+          prep: 'Creamy and tangy with zero mayo.'
+        },
+        {
+          title: 'Chicken, Black Bean & Sweet Potato Bowl',
+          protein: 38, calories: 490, fiber: 10, swap: 'Salsa + lime',
+          details: 'Diced chicken breast, cumin-spiced black beans, roasted sweet potato, bell pepper, and baby spinach with salsa.',
+          prep: 'High-fiber power lunch that keeps you full all afternoon.'
+        }
+      ],
+      Dinner: [
+        {
+          title: 'Turkey Taco Skillet & Sweet Potato',
+          protein: 38, calories: 505, fiber: 10, swap: 'Avocado + salsa',
+          details: 'Lean ground turkey simmered with black beans, bell pepper, onion, salsa, chili powder, and cumin alongside roasted sweet potato.',
+          prep: 'Finish with a squeeze of fresh lime and sliced avocado.'
+        },
+        {
+          title: 'Garlic-Paprika Chicken & Broccoli Rice',
+          protein: 40, calories: 495, fiber: 7, swap: 'Olive oil–lemon',
+          details: 'Roasted chicken breast over brown rice with broccoli and carrots tossed in olive oil, smoked paprika, garlic, and lemon.',
+          prep: 'Simple one-bowl dinner using batch-prepped staples.'
+        },
+        {
+          title: 'Sheet-Pan Chicken Fajita Bowls',
+          protein: 40, calories: 510, fiber: 10, swap: 'Avocado + lime',
+          details: 'Cumin-chili chicken breast roasted with bell peppers and onions over brown rice, black beans, salsa, and avocado.',
+          prep: 'Everything cooks together on one parchment-lined pan.'
+        },
+        {
+          title: 'One-Pan Turkey, Broccoli & Sweet Potato',
+          protein: 39, calories: 495, fiber: 8, swap: 'Olive oil–cumin',
+          details: 'Browned ground turkey tossed with roasted sweet potato, broccoli florets, onion, garlic, olive oil, and black pepper.',
+          prep: 'Fast skillet meal with minimal cleanup.'
+        },
+        {
+          title: 'Lemon-Hummus Chicken & Roasted Carrots',
+          protein: 39, calories: 480, fiber: 8, swap: 'Hummus + lemon',
+          details: 'Herb-baked chicken breast served with brown rice, roasted carrots, broccoli, and a generous scoop of lemon-garlic hummus.',
+          prep: 'Savory, bright plate ready in under 5 minutes using prepped chicken.'
+        }
+      ],
+      Snack: [
+        {
+          title: 'Peanut Butter Banana Protein Shake',
+          protein: 23, calories: 275, fiber: 4, swap: 'Almond milk shake',
+          details: '1 scoop protein powder blended with unsweetened almond milk, ½ frozen banana, 1 tbsp peanut butter, and cinnamon.',
+          prep: 'Blend with ice for a thick post-workout shake.'
+        },
+        {
+          title: 'Apple Slices & PB + Half Protein Shake',
+          protein: 20, calories: 280, fiber: 5, swap: 'Nut butter + shake',
+          details: '1 crisp sliced apple with 1 tbsp peanut butter plus ½ scoop protein powder shaken with unsweetened almond milk.',
+          prep: 'Zero cooking required—great afternoon bridge.'
+        },
+        {
+          title: 'Hummus, Carrots & Half Protein Shake',
+          protein: 19, calories: 255, fiber: 6, swap: 'Hummus dip',
+          details: '2 tbsp classic hummus with crisp carrot & bell pepper sticks plus ½ scoop protein powder in cold almond milk.',
+          prep: 'Crunchy, savory snack to stay on track before dinner.'
+        },
+        {
+          title: 'No-Bake PB Oat Protein Bites & Apple',
+          protein: 20, calories: 285, fiber: 5, swap: 'PB + oats',
+          details: '2 chilled oat, peanut butter, cinnamon, and protein-powder energy bites paired with ½ sliced apple.',
+          prep: 'Make ahead on Sunday for grab-and-go convenience.'
+        },
+        {
+          title: 'Banana PB Oats Thick Shake',
+          protein: 24, calories: 290, fiber: 5, swap: 'Almond milk shake',
+          details: '1 scoop protein powder blended with unsweetened almond milk, ½ frozen banana, 1 tbsp peanut butter, and 2 tbsp rolled oats.',
+          prep: 'Oats make it rich and filling with zero yogurt.'
+        }
+      ]
+    };
+
+    const PREP_STEPS = [
+      { id: 'pr-1', time: '0–15 min', title: 'Preheat oven & start brown rice', desc: 'Set oven to 400°F. Cook 4 cups dry brown rice so lunches and dinners are ready all week.' },
+      { id: 'pr-2', time: '15–35 min', title: 'Roast chicken breast & sweet potatoes', desc: 'Line 2 sheet pans: bake 4.5 lb seasoned chicken breast (22–25 min) and diced sweet potatoes with olive oil.' },
+      { id: 'pr-3', time: '35–55 min', title: 'Brown lean ground turkey mix', desc: 'Cook 2.5 lb 93% turkey with diced onion, bell pepper, garlic, chili powder, and cumin. Stir in salsa.' },
+      { id: 'pr-4', time: '55–70 min', title: 'Prep produce & snack sticks', desc: 'Cut carrots and bell peppers into dipper sticks; chop broccoli florets and slice remaining onions for fast dinners.' },
+      { id: 'pr-5', time: '70–82 min', title: 'Mix lemon–Dijon dressing & PB bites', desc: 'Shake olive oil, lemon juice, Dijon, and garlic powder in a jar. Roll Sat no-bake PB oat protein bites.' },
+      { id: 'pr-6', time: '82–90 min', title: 'Freeze bananas & pack Mon–Wed boxes', desc: 'Peel/halve 2 bananas into a freezer bag for shakes. Portion Mon–Wed lunch containers.' }
+    ];
+
+    const RESEARCH_INSIGHTS = [
+      {
+        title: 'Evenly Spread 1.2–1.6 g/kg/day Protein',
+        source: 'Clinical Nutrition Report · 2026 Position Stand',
+        url: 'https://clinicalnutritionreport.com/articles/protein-per-kilogram-2026-position-stand/',
+        tag: 'Daily Target',
+        tagClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/25',
+        bullets: [
+          'The 0.8 g/kg RDA is only a deficiency floor—weight-loss diets and recreational exercisers benefit from 1.2–1.6 g/kg/day (1.4–1.6 g/kg when strength training 2–3×/week).',
+          'Distributing 25–40 g of quality protein across 3–4 meals drives stronger 24-hour muscle protein synthesis than skewing intake into dinner.',
+          'Avoid very low-protein breakfasts (<15 g); this plan hits 33–36 g every morning without eggs or yogurt.'
+        ]
+      },
+      {
+        title: 'Higher-Protein Deficits Preserve Lean Mass',
+        source: 'PMC Narrative Review · Lipids Health Dis (Jul 2025)',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12255039/',
+        tag: 'Fat Loss + Satiety',
+        tagClass: 'bg-amber-500/15 text-amber-300 border-amber-500/25',
+        bullets: [
+          'Typically 25–35% of weight lost is fat-free mass. Higher-protein deficits (1.25 vs. 0.72 g/kg/day in RCT meta-analysis) lost more fat (−0.87 kg) while preserving more lean tissue (+0.43 kg) and resting energy expenditure (+142 kcal/day).',
+          'Meals hitting ≥35 g protein trigger stronger fullness hormones (CCK and GLP-1), and longer-term higher-protein diets raise daily energy expenditure by ~72 kcal/day.',
+          'Fiber (≥30 g/day) amplifies satiety, smooths post-meal blood sugar, and strongly predicts adherence.'
+        ]
+      },
+      {
+        title: 'Pair High Protein With Resistance Training',
+        source: 'PMC Trial · Nutrients (Feb 2026)',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12943779/',
+        tag: 'Training Synergy',
+        tagClass: 'bg-sky-500/15 text-sky-300 border-sky-500/25',
+        bullets: [
+          'In an 8-week RCT of 54 overweight women (44 completers), full-body resistance training 3×/week plus ~1.6 g/kg/day protein (spread 20–40 g/meal) reduced body fat by 2.0–3.45%.',
+          'Both training groups gained skeletal muscle mass (+0.75 to +0.77 kg) and significantly improved strength, plank endurance, and power versus non-training controls.',
+          'Liver and kidney safety markers remained within clinically normal reference ranges; short-term 3 g/day omega-3 added no extra muscle gain beyond RT + high protein.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOCALSTORAGE (try/catch safe)
+    // =========================================================================
+    // =========================================================================
+    // LIVE GOOGLE SHEETS CSV SYNC (RFC-4180 Parser + Offline Cache)
+    // =========================================================================
+    const MEALS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vThTiyWXf_xnpLOj-kDK0TKWaLrkYaKAKXh3b_vfVZ0CHqfA6R5MXmVYykSIhbFw71bXc9C7dam-zuj/pub?gid=0&single=true&output=csv';
+    const GROCERY_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vThTiyWXf_xnpLOj-kDK0TKWaLrkYaKAKXh3b_vfVZ0CHqfA6R5MXmVYykSIhbFw71bXc9C7dam-zuj/pub?gid=38560835&single=true&output=csv';
+    const SHEET_CACHE_KEY = 'wellness_sheet_cache_v1';
+    const STORAGE_KEY = 'wellness_meal_plan_v2';
+
+    const BUNDLED_MEAL_PLAN = JSON.parse(JSON.stringify(MEAL_PLAN));
+    const BUNDLED_GROCERY_CATEGORIES = JSON.parse(JSON.stringify(GROCERY_CATEGORIES));
+
+    let activeMealPlan = JSON.parse(JSON.stringify(BUNDLED_MEAL_PLAN));
+    let activeGroceryCategories = JSON.parse(JSON.stringify(BUNDLED_GROCERY_CATEGORIES));
+    let syncMeta = { mode: 'bundled', updatedAt: null, syncing: false };
+
+    function slugify(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48) || 'item';
+    }
+
+    function computeMealsSignature(plan) {
+      return DAYS.map(d =>
+        (plan[d.id] || []).map(m => `${d.id}:${m.type}:${m.title}`).join(',')
+      ).join('|');
+    }
+
+    // Proper RFC-4180 CSV parser (handles quoted fields, embedded commas, escaped quotes "", CRLF/LF/CR)
+    function parseCSV(text) {
+      const input = String(text || '').replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < input.length; i++) {
+        const ch = input[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (input[i + 1] === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field);
+            field = '';
+          } else if (ch === '\r') {
+            if (input[i + 1] === '\n') i++;
+            row.push(field);
+            if (row.some(cell => cell.trim() !== '')) rows.push(row);
+            row = [];
+            field = '';
+          } else if (ch === '\n') {
+            row.push(field);
+            if (row.some(cell => cell.trim() !== '')) rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      row.push(field);
+      if (row.some(cell => cell.trim() !== '')) rows.push(row);
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1).map(cols => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = (cols[idx] !== undefined ? cols[idx] : '').trim();
+        });
+        return obj;
+      });
+    }
+
+    function getCol(row, ...names) {
+      const keys = Object.keys(row);
+      for (const name of names) {
+        const target = name.toLowerCase();
+        const found = keys.find(k => k.toLowerCase().trim() === target);
+        if (found && row[found] !== undefined && row[found] !== '') return row[found];
+      }
+      return '';
+    }
+
+    function normalizeDayId(rawDay) {
+      const s = String(rawDay || '').toLowerCase().trim();
+      if (s.startsWith('mon')) return 'mon';
+      if (s.startsWith('tue')) return 'tue';
+      if (s.startsWith('wed')) return 'wed';
+      if (s.startsWith('thu')) return 'thu';
+      if (s.startsWith('fri')) return 'fri';
+      if (s.startsWith('sat')) return 'sat';
+      if (s.startsWith('sun')) return 'sun';
+      return null;
+    }
+
+    function normalizeMealType(rawType) {
+      const s = String(rawType || '').toLowerCase().trim();
+      if (s.startsWith('break')) return 'Breakfast';
+      if (s.startsWith('lunch')) return 'Lunch';
+      if (s.startsWith('din')) return 'Dinner';
+      if (s.startsWith('snack')) return 'Snack';
+      return rawType ? rawType.trim() : 'Meal';
+    }
+
+    function parseMealsRows(rows) {
+      const plan = { mon: [], tue: [], wed: [], thu: [], fri: [], sat: [], sun: [] };
+      const order = { Breakfast: 0, Lunch: 1, Dinner: 2, Snack: 3 };
+
+      rows.forEach((r, idx) => {
+        const dayId = normalizeDayId(getCol(r, 'Day'));
+        const title = getCol(r, 'Title', 'Meal', 'Name');
+        if (!dayId || !title) return;
+        const type = normalizeMealType(getCol(r, 'MealType', 'Meal Type', 'Type'));
+        const calories = Math.round(parseFloat(getCol(r, 'Calories', 'Kcal', 'Cal')) || 0);
+        const protein = Math.round(parseFloat(getCol(r, 'ProteinG', 'Protein', 'Protein (g)')) || 0);
+        const fiber = Math.round(parseFloat(getCol(r, 'FiberG', 'Fiber', 'Fiber (g)')) || 0);
+        const prep = getCol(r, 'PrepNotes', 'Prep Notes', 'Prep') || 'Follow batch-prep notes.';
+        const ingredients = getCol(r, 'Ingredients', 'Details', 'Description') || '';
+        const swap = getCol(r, 'Swap', 'DairyFreeSwap') || 'No mayo/dairy/egg/tuna';
+        const id = `${dayId}|${type.toLowerCase()}|${slugify(title)}`;
+
+        plan[dayId].push({
+          id,
+          type,
+          title,
+          calories,
+          protein,
+          fiber,
+          swap,
+          details: ingredients,
+          prep,
+          _order: order[type] !== undefined ? order[type] : 10 + idx
+        });
+      });
+
+      let totalMeals = 0;
+      DAYS.forEach(d => {
+        plan[d.id].sort((a, b) => a._order - b._order);
+        plan[d.id].forEach(m => { delete m._order; });
+        totalMeals += plan[d.id].length;
+      });
+      return totalMeals > 0 ? plan : null;
+    }
+
+    function getCategoryMeta(name) {
+      const s = String(name || '').toLowerCase();
+      if (s.includes('protein') || s.includes('meat') || s.includes('fish')) {
+        return { icon: 'flame', color: 'text-amber-400' };
+      }
+      if (s.includes('produce') || s.includes('veg') || s.includes('fruit')) {
+        return { icon: 'carrot', color: 'text-emerald-400' };
+      }
+      if (s.includes('pantry') || s.includes('grain') || s.includes('dry')) {
+        return { icon: 'package', color: 'text-sky-400' };
+      }
+      if (s.includes('fat') || s.includes('sauce') || s.includes('spice') || s.includes('oil') || s.includes('condiment')) {
+        return { icon: 'droplets', color: 'text-teal-300' };
+      }
+      return { icon: 'shopping-bag', color: 'text-emerald-300' };
+    }
+
+    function parseGroceryRows(rows) {
+      const catMap = new Map();
+      rows.forEach(r => {
+        const catName = getCol(r, 'Category', 'Group') || 'Other';
+        const itemName = getCol(r, 'Item', 'Name', 'Ingredient');
+        if (!itemName) return;
+        const qty = getCol(r, 'Quantity', 'Qty', 'Amount') || '';
+        const reuse = getCol(r, 'ReusedIn', 'Reused In', 'Reuse', 'UsedIn', 'Notes') || '';
+        const catId = slugify(catName);
+        if (!catMap.has(catId)) {
+          const meta = getCategoryMeta(catName);
+          catMap.set(catId, { id: catId, name: catName, icon: meta.icon, color: meta.color, items: [] });
+        }
+        catMap.get(catId).items.push({
+          id: `g|${catId}|${slugify(itemName)}`,
+          name: itemName,
+          qty,
+          reuse
+        });
+      });
+      const result = Array.from(catMap.values());
+      return result.length > 0 ? result : null;
+    }
+
+    function loadSheetCache() {
+      try {
+        const raw = window.localStorage.getItem(SHEET_CACHE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSheetCache(mealPlan, groceryCategories, updatedAt) {
+      try {
+        window.localStorage.setItem(SHEET_CACHE_KEY, JSON.stringify({
+          mealPlan,
+          groceryCategories,
+          updatedAt,
+          mealsSignature: computeMealsSignature(mealPlan)
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function formatSyncTime(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function renderSyncStatus() {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      const icon = document.getElementById('refreshSyncIcon');
+      const note = document.getElementById('grocerySyncNote');
+      if (!dot || !label || !icon) return;
+
+      if (syncMeta.syncing) {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0';
+        label.textContent = 'Syncing with Google Sheet…';
+        icon.classList.add('spin-anim');
+        return;
+      }
+
+      icon.classList.remove('spin-anim');
+      const timeStr = formatSyncTime(syncMeta.updatedAt);
+
+      if (syncMeta.mode === 'live') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0';
+        label.textContent = timeStr ? `Live · Updated ${timeStr}` : 'Live · Google Sheet';
+        if (note) note.textContent = `Live from your Google Sheet${timeStr ? ` (updated ${timeStr})` : ''}. Checkmarks save on this device.`;
+      } else if (syncMeta.mode === 'cached') {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
+        label.textContent = timeStr ? `Offline · Cached ${timeStr}` : 'Offline · Cached copy';
+        if (note) note.textContent = `Showing your last cached Google Sheet${timeStr ? ` (${timeStr})` : ''}. Tap Refresh when online.`;
+      } else {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0';
+        label.textContent = 'Built-in menu · Tap Refresh';
+        if (note) note.textContent = 'Showing the built-in high-overlap grocery list. Tap Refresh to sync live from your Google Sheet.';
+      }
+    }
+
+    async function syncFromSheets(isManual = false) {
+      if (syncMeta.syncing) return;
+      syncMeta.syncing = true;
+      renderSyncStatus();
+
+      try {
+        const bust = `&t=${Date.now()}`;
+        const [mealsRes, groceryRes] = await Promise.all([
+          fetch(MEALS_CSV_URL + bust, { cache: 'no-store' }),
+          fetch(GROCERY_CSV_URL + bust, { cache: 'no-store' })
+        ]);
+
+        if (!mealsRes.ok || !groceryRes.ok) {
+          throw new Error(`HTTP ${mealsRes.status}/${groceryRes.status}`);
+        }
+
+        const [mealsText, groceryText] = await Promise.all([
+          mealsRes.text(),
+          groceryRes.text()
+        ]);
+
+        const parsedMeals = parseMealsRows(parseCSV(mealsText));
+        const parsedGrocery = parseGroceryRows(parseCSV(groceryText));
+
+        if (!parsedMeals && !parsedGrocery) {
+          throw new Error('Empty CSV data');
+        }
+
+        const nextMeals = parsedMeals || activeMealPlan;
+        const nextGrocery = parsedGrocery || activeGroceryCategories;
+        const prevSig = state.mealsSignature || computeMealsSignature(activeMealPlan);
+        const nextSig = computeMealsSignature(nextMeals);
+
+        activeMealPlan = nextMeals;
+        activeGroceryCategories = nextGrocery;
+
+        if (parsedMeals && prevSig && prevSig !== nextSig) {
+          const validMealIds = new Set();
+          DAYS.forEach(d => (nextMeals[d.id] || []).forEach(m => validMealIds.add(m.id)));
+          const cleaned = {};
+          Object.keys(state.completedMeals || {}).forEach(id => {
+            if (validMealIds.has(id) && state.completedMeals[id]) cleaned[id] = true;
+          });
+          state.completedMeals = cleaned;
+          state.swappedMeals = {};
+          state.mealsSignature = nextSig;
+          saveState();
+        } else if (!state.mealsSignature) {
+          state.mealsSignature = nextSig;
+          saveState();
+        }
+
+        const nowIso = new Date().toISOString();
+        syncMeta = { mode: 'live', updatedAt: nowIso, syncing: false };
+        saveSheetCache(activeMealPlan, activeGroceryCategories, nowIso);
+
+        renderMealsView();
+        renderGroceryView();
+        renderSyncStatus();
+        if (isManual) showToast('Synced live from Google Sheet ✓');
+      } catch (err) {
+        syncMeta.syncing = false;
+        const cached = loadSheetCache();
+        if (cached && cached.mealPlan && cached.groceryCategories) {
+          syncMeta.mode = 'cached';
+          syncMeta.updatedAt = cached.updatedAt || null;
+        } else {
+          syncMeta.mode = 'bundled';
+        }
+        renderSyncStatus();
+        if (isManual) showToast('Offline — using saved fallback');
+      }
+    }
+
+    const defaultState = {
+      activeTab: 'meals',
+      mealsViewMode: 'day', // 'day' | 'week'
+      mealTypeFilter: 'all', // 'all' | 'Breakfast' | 'Lunch' | 'Dinner' | 'Snack'
+      grocerySubTab: 'grocery',
+      selectedDay: 'mon',
+      groceryFilter: 'all',
+      weightUnit: 'lbs',
+      weightValue: 165,
+      goalMode: 'loss',
+      completedMeals: {},
+      swappedMeals: {},
+      checkedGroceries: {},
+      checkedPrep: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem('wellness_meal_plan_v1');
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          mealsViewMode: parsed.mealsViewMode === 'week' ? 'week' : 'day',
+          mealTypeFilter: ['all', 'Breakfast', 'Lunch', 'Dinner', 'Snack'].includes(parsed.mealTypeFilter) ? parsed.mealTypeFilter : 'all',
+          completedMeals: parsed.completedMeals && typeof parsed.completedMeals === 'object' ? parsed.completedMeals : {},
+          swappedMeals: parsed.swappedMeals && typeof parsed.swappedMeals === 'object' ? parsed.swappedMeals : {},
+          checkedGroceries: parsed.checkedGroceries && typeof parsed.checkedGroceries === 'object' ? parsed.checkedGroceries : {},
+          checkedPrep: parsed.checkedPrep && typeof parsed.checkedPrep === 'object' ? parsed.checkedPrep : {}
+        };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    let state = loadState();
+    let proteinChartInstance = null;
+    let modalCallback = null;
+
+    // =========================================================================
+    // UI HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function openConfirmModal(title, body, confirmText, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('modalConfirm').textContent = confirmText;
+      modalCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      modalCallback = null;
+    }
+
+    // =========================================================================
+    // NAVIGATION & HEADER
+    // =========================================================================
+    function renderNavigation() {
+      ['meals', 'grocery', 'insights'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', state.activeTab !== v);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        const pill = btn.querySelector('.nav-pill');
+        btn.classList.toggle('text-emerald-300', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        if (pill) pill.classList.toggle('m3-pill-active', isActive);
+      });
+
+      const titleMap = {
+        meals: 'Weekly Meal Plan',
+        grocery: 'Grocery & Batch Prep',
+        insights: 'Wellness Insights'
+      };
+      document.getElementById('headerTitle').textContent = titleMap[state.activeTab] || 'Weekly Meal Plan';
+
+      const actionBtn = document.getElementById('headerActionBtn');
+      const actionLabel = document.getElementById('headerActionLabel');
+      if (state.activeTab === 'meals') {
+        actionBtn.classList.remove('hidden');
+        actionLabel.textContent = state.mealsViewMode === 'week' ? 'Reset Week' : 'Reset Day';
+      } else if (state.activeTab === 'grocery') {
+        actionBtn.classList.remove('hidden');
+        actionLabel.textContent = state.grocerySubTab === 'grocery' ? 'Reset List' : 'Reset Prep';
+      } else {
+        actionBtn.classList.add('hidden');
+      }
+
+      if (state.activeTab === 'insights') {
+        renderProteinChart();
+      }
+    }
+
+    // =========================================================================
+    // TAB 1: MEALS (DAY DETAIL + ALL 7 DAYS OVERVIEW)
+    // =========================================================================
+    // Verified free Pexels food photos (strictly zero mayo, cheese, eggs, yogurt, or tuna dishes)
+    const MEAL_IMAGES = {
+      oatmealBerries: 'https://images.pexels.com/photos/33103094/pexels-photo-33103094.jpeg?auto=compress&cs=tinysrgb&w=800',
+      oatmealBanana:  'https://images.pexels.com/photos/33874706/pexels-photo-33874706.jpeg?auto=compress&cs=tinysrgb&w=800',
+      chickenRice:    'https://images.pexels.com/photos/5836775/pexels-photo-5836775.jpeg?auto=compress&cs=tinysrgb&w=800',
+      chickenBowl:    'https://images.pexels.com/photos/6066052/pexels-photo-6066052.jpeg?auto=compress&cs=tinysrgb&w=800',
+      wrapAvocado:    'https://images.pexels.com/photos/29535640/pexels-photo-29535640.jpeg?auto=compress&cs=tinysrgb&w=800',
+      wrapVeggie:     'https://images.pexels.com/photos/29535635/pexels-photo-29535635.jpeg?auto=compress&cs=tinysrgb&w=800',
+      sweetPotatoHash:'https://images.pexels.com/photos/20226309/pexels-photo-20226309.jpeg?auto=compress&cs=tinysrgb&w=800',
+      beanAvocadoBowl:'https://images.pexels.com/photos/13887558/pexels-photo-13887558.jpeg?auto=compress&cs=tinysrgb&w=800',
+      chiliBeanBowl:  'https://images.pexels.com/photos/14302291/pexels-photo-14302291.jpeg?auto=compress&cs=tinysrgb&w=800',
+      smoothieBanana: 'https://images.pexels.com/photos/4051777/pexels-photo-4051777.jpeg?auto=compress&cs=tinysrgb&w=800',
+      smoothieGreen:  'https://images.pexels.com/photos/5946800/pexels-photo-5946800.jpeg?auto=compress&cs=tinysrgb&w=800',
+      hummusVeggies:  'https://images.pexels.com/photos/3872351/pexels-photo-3872351.jpeg?auto=compress&cs=tinysrgb&w=800',
+      hummusPlatter:  'https://images.pexels.com/photos/20934276/pexels-photo-20934276.jpeg?auto=compress&cs=tinysrgb&w=800',
+      applePB:        'https://images.pexels.com/photos/11405133/pexels-photo-11405133.jpeg?auto=compress&cs=tinysrgb&w=800',
+      proteinBites:   'https://images.pexels.com/photos/6306540/pexels-photo-6306540.jpeg?auto=compress&cs=tinysrgb&w=800',
+      salmonBroccoli: 'https://images.pexels.com/photos/5864586/pexels-photo-5864586.jpeg?auto=compress&cs=tinysrgb&w=800',
+      salmonToast:    'https://images.pexels.com/photos/38485731/pexels-photo-38485731.jpeg?auto=compress&cs=tinysrgb&w=800',
+      edamame:        'https://images.pexels.com/photos/28460867/pexels-photo-28460867.jpeg?auto=compress&cs=tinysrgb&w=800'
+    };
+
+    function getMealGradient(type) {
+      switch (type) {
+        case 'Breakfast': return 'from-[#1B2B24] via-[#17212B] to-[#26211A]';
+        case 'Lunch':     return 'from-[#132924] via-[#18222B] to-[#1A242E]';
+        case 'Dinner':    return 'from-[#18202C] via-[#1A2624] to-[#24201C]';
+        default:          return 'from-[#221F1A] via-[#1A2324] to-[#162722]';
+      }
+    }
+
+    function getMealImage(meal) {
+      const title = String((meal && meal.title) || '').toLowerCase();
+      const text = `${title} ${String((meal && meal.details) || '').toLowerCase()}`;
+      const type = String((meal && meal.type) || '');
+
+      // Specific dish matches first (covers current 28 meals, 20 swaps, and live Sheet additions)
+      if (/smoothie|shake/.test(title)) {
+        return /spinach|green|kale/.test(text) ? MEAL_IMAGES.smoothieGreen : MEAL_IMAGES.smoothieBanana;
+      }
+      if (/energy ball|protein bite|bliss ball|no-bake/.test(title)) {
+        return MEAL_IMAGES.proteinBites;
+      }
+      if (/smoked salmon|salmon.*toast|avocado toast/.test(text)) {
+        return MEAL_IMAGES.salmonToast;
+      }
+      if (/salmon/.test(text)) {
+        return MEAL_IMAGES.salmonBroccoli;
+      }
+      if (/edamame/.test(title)) {
+        return MEAL_IMAGES.edamame;
+      }
+      if (/oatmeal|protein oats|oats/.test(title)) {
+        return /berr|blueberr|raspberr|apple/.test(text) ? MEAL_IMAGES.oatmealBerries : MEAL_IMAGES.oatmealBanana;
+      }
+      if (/apple|pear/.test(title) && /peanut butter|almond butter|pb/.test(text)) {
+        return MEAL_IMAGES.applePB;
+      }
+      if (/wrap|tortilla|taco|burrito/.test(title)) {
+        return /avocado|salsa/.test(text) ? MEAL_IMAGES.wrapAvocado : MEAL_IMAGES.wrapVeggie;
+      }
+      if (/hummus/.test(title) && (/carrot|veggie|pepper|stick/.test(text) || type === 'Snack')) {
+        return /platter|pepper/.test(text) ? MEAL_IMAGES.hummusPlatter : MEAL_IMAGES.hummusVeggies;
+      }
+      if (/sweet potato/.test(title) && (/hash|skillet|turkey|chicken|sausage|one-pan/.test(text))) {
+        return MEAL_IMAGES.sweetPotatoHash;
+      }
+      if (/chili|taco skillet|fiesta|fajita/.test(title)) {
+        return /fajita|avocado/.test(text) ? MEAL_IMAGES.beanAvocadoBowl : MEAL_IMAGES.chiliBeanBowl;
+      }
+      if (/tofu/.test(text)) {
+        return MEAL_IMAGES.beanAvocadoBowl;
+      }
+      if (/black bean|bean.*bowl/.test(title)) {
+        return MEAL_IMAGES.beanAvocadoBowl;
+      }
+      if (/chicken/.test(title) && /broccoli|rice|carrot/.test(text)) {
+        return MEAL_IMAGES.chickenRice;
+      }
+      if (/chicken|turkey|sausage/.test(title)) {
+        return /sweet potato|hash|skillet/.test(text) ? MEAL_IMAGES.sweetPotatoHash : MEAL_IMAGES.chickenBowl;
+      }
+
+      // Clean category fallbacks
+      if (type === 'Breakfast') return MEAL_IMAGES.oatmealBanana;
+      if (type === 'Lunch')     return MEAL_IMAGES.chickenBowl;
+      if (type === 'Dinner')    return MEAL_IMAGES.chickenRice;
+      return MEAL_IMAGES.applePB;
+    }
+
+    function getMealIcon(type) {
+      switch (type) {
+        case 'Breakfast': return 'sunrise';
+        case 'Lunch': return 'sun';
+        case 'Dinner': return 'moon';
+        default: return 'apple';
+      }
+    }
+
+    function getEffectiveMeal(baseMeal) {
+      const ov = state.swappedMeals && state.swappedMeals[baseMeal.id];
+      if (!ov) return { ...baseMeal, isSwapped: false };
+      return {
+        ...baseMeal,
+        title: ov.title,
+        protein: ov.protein,
+        calories: ov.calories,
+        fiber: ov.fiber !== undefined ? ov.fiber : baseMeal.fiber,
+        swap: ov.swap || baseMeal.swap,
+        details: ov.details || '',
+        prep: ov.prep || '',
+        isSwapped: true
+      };
+    }
+
+    function swapMeal(mealId, mealType, originalTitle) {
+      const pool = SWAP_POOL[mealType] || SWAP_POOL.Lunch;
+      if (!pool || pool.length === 0) return;
+      const current = state.swappedMeals[mealId];
+      let nextIdx = current && Number.isInteger(current.swapIndex) ? (current.swapIndex + 1) % pool.length : 0;
+
+      // Avoid picking an option with the exact same title as the original meal on first swap
+      if (!current && pool[nextIdx].title.toLowerCase() === String(originalTitle || '').toLowerCase()) {
+        nextIdx = (nextIdx + 1) % pool.length;
+      }
+
+      const pick = pool[nextIdx];
+      state.swappedMeals[mealId] = {
+        title: pick.title,
+        protein: pick.protein,
+        calories: pick.calories,
+        fiber: pick.fiber,
+        swap: pick.swap,
+        details: pick.details,
+        prep: pick.prep,
+        swapIndex: nextIdx
+      };
+      saveState();
+      renderMealsView();
+      showToast(`Swapped to: ${pick.title}`);
+    }
+
+    function resetSwappedMeal(mealId) {
+      if (state.swappedMeals && state.swappedMeals[mealId]) {
+        delete state.swappedMeals[mealId];
+        saveState();
+        renderMealsView();
+        showToast('Restored original meal');
+      }
+    }
+
+    function getFilteredMeals(dayId) {
+      const meals = (activeMealPlan[dayId] || []).map(getEffectiveMeal);
+      if (state.mealTypeFilter === 'all') return meals;
+      return meals.filter(m => m.type === state.mealTypeFilter);
+    }
+
+    function getDayTotals(dayId, filteredOnly = false) {
+      const meals = filteredOnly ? getFilteredMeals(dayId) : (activeMealPlan[dayId] || []).map(getEffectiveMeal);
+      return meals.reduce((acc, m) => {
+        acc.protein += m.protein;
+        acc.cal += m.calories;
+        acc.fiber += m.fiber;
+        if (state.completedMeals[m.id]) {
+          acc.done += 1;
+          acc.loggedProtein += m.protein;
+          acc.loggedCal += m.calories;
+        }
+        return acc;
+      }, { protein: 0, cal: 0, fiber: 0, done: 0, loggedProtein: 0, loggedCal: 0 });
+    }
+
+    function renderMealTypeFilterPills() {
+      document.querySelectorAll('.meal-filter-pill').forEach(btn => {
+        const isActive = btn.dataset.mealFilter === state.mealTypeFilter;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.className = `meal-filter-pill shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 tap-card ${
+          isActive
+            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60 shadow-sm'
+            : 'bg-surface-card text-slate-300 border-surface-border hover:border-slate-500 hover:text-slate-100'
+        }`;
+      });
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById('dayTabs');
+      container.innerHTML = DAYS.map(d => {
+        const meals = activeMealPlan[d.id] || [];
+        const isSelected = state.mealsViewMode === 'day' && state.selectedDay === d.id;
+        return `
+          <button type="button" role="tab" aria-selected="${isSelected}" data-day="${d.id}"
+            class="day-tab shrink-0 min-w-[58px] min-h-[56px] px-3 py-2 rounded-2xl border flex flex-col items-center justify-center gap-1 transition tap-card ${
+              isSelected
+                ? 'bg-emerald-500/18 border-emerald-400/60 text-emerald-300 shadow-sm'
+                : 'bg-surface-card border-surface-border text-slate-400 hover:text-slate-200'
+            }">
+            <span class="text-xs font-semibold">${d.short}</span>
+            <span class="flex items-center gap-0.5">
+              ${meals.map(m => `<span class="w-1.5 h-1.5 rounded-full ${state.completedMeals[m.id] ? 'bg-emerald-400' : 'bg-slate-600'}"></span>`).join('')}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.day-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDay = btn.dataset.day;
+          state.mealsViewMode = 'day';
+          saveState();
+          renderMealsView();
+          renderNavigation();
+        });
+      });
+    }
+
+    function renderWeekOverview() {
+      let sumP = 0;
+      let sumC = 0;
+      const isFiltered = state.mealTypeFilter !== 'all';
+      const badge = document.getElementById('overviewFilterBadge');
+      const subtitle = document.getElementById('overviewSubtitle');
+      if (badge) {
+        badge.classList.toggle('hidden', !isFiltered);
+        badge.textContent = `${state.mealTypeFilter} only`;
+      }
+      if (subtitle) {
+        subtitle.textContent = isFiltered
+          ? `Showing all 7 ${state.mealTypeFilter.toLowerCase()}s. Tap any day card for full details.`
+          : 'Tap any day card to jump straight into its full details & prep notes.';
+      }
+
+      const grid = document.getElementById('weekOverviewGrid');
+      grid.innerHTML = DAYS.map(d => {
+        const meals = getFilteredMeals(d.id);
+        const t = getDayTotals(d.id, true);
+        sumP += t.protein;
+        sumC += t.cal;
+        const pct = meals.length > 0 ? Math.round((t.done / meals.length) * 100) : 0;
+        const isSelected = state.selectedDay === d.id;
+        const allDone = meals.length > 0 && t.done === meals.length;
+        return `
+          <button type="button" data-open-day="${d.id}"
+            class="week-day-card tap-card text-left w-full rounded-3xl border p-4 transition flex flex-col gap-3 ${
+              allDone
+                ? 'bg-[#121F1B] border-emerald-500/40'
+                : isSelected
+                  ? 'bg-surface-card border-emerald-500/40 hover:border-emerald-400/70'
+                  : 'bg-surface-card border-surface-border hover:border-slate-500'
+            }">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <div>
+                <h3 class="text-base font-semibold text-slate-100">${d.name}</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">${t.protein}g protein · ${t.cal.toLocaleString()} kcal${t.fiber > 0 ? ` · ${t.fiber}g fiber` : ''}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${
+                allDone
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                  : 'bg-surface-elevated text-slate-300 border border-surface-border'
+              }">${t.done}/${meals.length}</span>
+            </div>
+
+            <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: ${pct}%;"></div>
+            </div>
+
+            ${meals.length > 0 ? `
+              <ul class="space-y-1.5 w-full text-xs">
+                ${meals.map(m => {
+                  const done = !!state.completedMeals[m.id];
+                  const abbr = m.type[0];
+                  return `
+                    <li class="flex items-center gap-2.5 min-w-0">
+                      <div class="relative w-10 h-10 rounded-xl overflow-hidden shrink-0 bg-gradient-to-br ${getMealGradient(m.type)} border border-surface-border/70 flex items-center justify-center">
+                        <i data-lucide="${getMealIcon(m.type)}" class="w-4 h-4 text-emerald-400/70"></i>
+                        <img src="${getMealImage(m)}" alt="" loading="lazy" decoding="async"
+                          class="absolute inset-0 w-full h-full object-cover ${done ? 'opacity-45 grayscale-[30%]' : ''}"
+                          onerror="this.style.display='none'" />
+                        ${done ? `<span class="absolute inset-0 bg-emerald-500/35 flex items-center justify-center text-white text-xs font-bold">✓</span>` : ''}
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <span class="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">${m.type}</span>
+                        <span class="block truncate ${done ? 'line-through text-slate-500' : 'text-slate-200'}">${m.title}${m.isSwapped ? ' <span class="text-[9px] text-amber-300 font-semibold">(Swapped)</span>' : ''}</span>
+                      </div>
+                      <span class="text-[10px] text-emerald-300/90 font-semibold shrink-0 ml-auto">${m.protein}g</span>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            ` : `<p class="text-xs text-slate-500 italic">No ${state.mealTypeFilter.toLowerCase()} listed for ${d.short}.</p>`}
+
+            <div class="pt-2 border-t border-surface-border/60 w-full flex items-center justify-between text-[11px] font-medium text-emerald-400">
+              <span>${isFiltered ? 'Open full day details' : 'View full day & prep notes'}</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const avgP = Math.round(sumP / 7);
+      const avgC = Math.round(sumC / 7);
+      document.getElementById('overviewWeekAvg').textContent = isFiltered
+        ? `~${avgP}g P / ${state.mealTypeFilter.toLowerCase()}`
+        : `~${avgP}g P/day`;
+      document.getElementById('overviewWeekCal').textContent = isFiltered
+        ? `~${avgC.toLocaleString()} kcal / ${state.mealTypeFilter.toLowerCase()}`
+        : `~${avgC.toLocaleString()} kcal/day`;
+
+      grid.querySelectorAll('.week-day-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.selectedDay = card.dataset.openDay;
+          state.mealsViewMode = 'day';
+          saveState();
+          renderMealsView();
+          renderNavigation();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderMealsView() {
+      const isWeek = state.mealsViewMode === 'week';
+
+      const btnDay = document.getElementById('mealsModeDay');
+      const btnWeek = document.getElementById('mealsModeWeek');
+      btnDay.className = `min-h-[46px] rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 ${!isWeek ? 'bg-emerald-500/15 text-emerald-300' : 'text-slate-400 hover:text-slate-200'}`;
+      btnWeek.className = `min-h-[46px] rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 ${isWeek ? 'bg-emerald-500/15 text-emerald-300' : 'text-slate-400 hover:text-slate-200'}`;
+
+      document.getElementById('mealsDayPanel').classList.toggle('hidden', isWeek);
+      document.getElementById('mealsWeekPanel').classList.toggle('hidden', !isWeek);
+
+      renderDayTabs();
+      renderMealTypeFilterPills();
+      if (isWeek) {
+        renderWeekOverview();
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const dayObj = DAYS.find(d => d.id === state.selectedDay) || DAYS[0];
+      const isFiltered = state.mealTypeFilter !== 'all';
+      const meals = getFilteredMeals(dayObj.id);
+      const totals = getDayTotals(dayObj.id, true);
+
+      let weekDone = 0;
+      let weekTotal = 0;
+      DAYS.forEach(d => {
+        const dMeals = getFilteredMeals(d.id);
+        weekTotal += dMeals.length;
+        dMeals.forEach(m => {
+          if (state.completedMeals[m.id]) weekDone += 1;
+        });
+      });
+
+      document.getElementById('selectedDayLabel').textContent = isFiltered
+        ? `${dayObj.name} · ${state.mealTypeFilter} Only`
+        : dayObj.name;
+      document.getElementById('dayProteinLogged').textContent = totals.loggedProtein;
+      document.getElementById('dayProteinTotal').textContent = totals.protein;
+      document.getElementById('dayCalLogged').textContent = totals.loggedCal.toLocaleString();
+      document.getElementById('dayCalTotal').textContent = totals.cal.toLocaleString();
+      document.getElementById('dayFiberTotal').textContent = totals.fiber;
+      const fWrap = document.getElementById('dayFiberWrap');
+      if (fWrap) fWrap.classList.toggle('hidden', totals.fiber <= 0);
+      document.getElementById('dayMealBadge').textContent = `${totals.done}/${meals.length} done`;
+
+      const pct = meals.length > 0 ? Math.round((totals.done / meals.length) * 100) : 0;
+      document.getElementById('dayProgressBar').style.width = `${pct}%`;
+
+      const scopeLabel = isFiltered ? `${state.mealTypeFilter.toLowerCase()}s` : 'meals';
+      document.getElementById('weekProgressText').textContent = `${weekDone}/${weekTotal} ${scopeLabel}`;
+      document.getElementById('weekProgressPct').textContent = `${weekTotal > 0 ? Math.round((weekDone / weekTotal) * 100) : 0}%`;
+
+      const listEl = document.getElementById('mealList');
+      listEl.innerHTML = meals.length === 0
+        ? `<div class="bg-surface-card border border-surface-border rounded-3xl p-6 text-center text-sm text-slate-400">No ${state.mealTypeFilter.toLowerCase()} listed for ${dayObj.name}.</div>`
+        : meals.map(m => {
+        const done = !!state.completedMeals[m.id];
+        return `
+          <article class="tap-card rounded-3xl border overflow-hidden transition ${
+            done
+              ? 'bg-[#121F1B] border-emerald-500/35'
+              : 'bg-surface-card border-surface-border hover:border-slate-600'
+          }">
+            <!-- Appetizing Responsive Food Image Banner with graceful gradient/icon fallback -->
+            <div class="relative w-full h-40 sm:h-44 overflow-hidden bg-gradient-to-br ${getMealGradient(m.type)} flex items-center justify-center">
+              <div class="flex flex-col items-center gap-1.5 text-emerald-300/60">
+                <i data-lucide="${getMealIcon(m.type)}" class="w-9 h-9"></i>
+                <span class="text-[11px] font-medium tracking-wide uppercase">${m.type}</span>
+              </div>
+              <img src="${getMealImage(m)}" alt="${m.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async"
+                class="absolute inset-0 w-full h-full object-cover transition duration-300 ${done ? 'opacity-55 grayscale-[25%]' : ''}"
+                onerror="this.style.display='none'" />
+              <!-- Subtle dark gradient scrim for legible floating pills -->
+              <div class="absolute inset-0 bg-gradient-to-t ${done ? 'from-[#121F1B]' : 'from-surface-card'} via-black/15 to-black/35 pointer-events-none"></div>
+
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md bg-black/55 text-white border border-white/15">
+                  <i data-lucide="${getMealIcon(m.type)}" class="w-3.5 h-3.5 text-emerald-300"></i>
+                  ${m.type}
+                </span>
+                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full backdrop-blur-md bg-black/55 text-emerald-300 border border-white/15 shrink-0">
+                  ${m.swap}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 pt-3">
+            <div class="flex items-start gap-3">
+              <button type="button" data-meal-id="${m.id}" aria-label="Mark ${m.title.replace(/"/g, '&quot;')} as ${done ? 'incomplete' : 'complete'}"
+                class="meal-toggle check-pop shrink-0 w-12 h-12 -ml-1 -mt-1 rounded-2xl flex items-center justify-center focus:outline-none">
+                <span class="w-7 h-7 rounded-full border-2 flex items-center justify-center transition ${
+                  done
+                    ? 'bg-emerald-400 border-emerald-400 text-slate-950'
+                    : 'border-slate-500 bg-surface-elevated/60 text-transparent'
+                }">
+                  <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+                </span>
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <h3 class="text-[15px] font-semibold leading-snug ${done ? 'line-through text-slate-400' : 'text-slate-100'}">
+                  ${m.title}
+                </h3>
+
+                <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${m.details ? m.details : ''}</p>
+
+                <div class="flex flex-wrap items-center gap-1.5 mt-3">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">${m.protein}g protein</span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-surface-elevated text-slate-300 border border-surface-border">${m.calories} kcal</span>
+                  ${m.fiber > 0 ? `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20">${m.fiber}g fiber</span>` : ''}
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-surface-border/70 flex items-start gap-2 text-[11px] text-slate-300">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5"></i>
+                  <span><strong class="text-slate-200">Quick prep:</strong> ${m.prep}</span>
+                </div>
+
+                <!-- Touch-friendly Swap / Reset controls -->
+                <div class="mt-3 flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-swap-id="${m.id}" data-swap-type="${m.type}"
+                      class="swap-meal-btn min-h-[38px] px-3 rounded-full text-xs font-semibold bg-surface-elevated hover:bg-emerald-500/20 text-emerald-300 border border-surface-border hover:border-emerald-500/40 inline-flex items-center gap-1.5 transition tap-card">
+                      <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+                      <span>Swap</span>
+                    </button>
+                    ${m.isSwapped ? `
+                      <button type="button" data-reset-swap-id="${m.id}"
+                        class="reset-swap-btn min-h-[38px] px-3 rounded-full text-xs font-medium bg-surface-elevated hover:bg-slate-700 text-slate-300 border border-surface-border inline-flex items-center gap-1 transition tap-card">
+                        <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+                        <span>Reset</span>
+                      </button>
+                    ` : ''}
+                  </div>
+                  ${m.isSwapped ? `
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">
+                      Swapped
+                    </span>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.meal-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.mealId;
+          state.completedMeals[id] = !state.completedMeals[id];
+          saveState();
+          renderMealsView();
+          if (state.completedMeals[id]) showToast('Meal checked off ✓');
+        });
+      });
+
+      listEl.querySelectorAll('.swap-meal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.swapId;
+          const type = btn.dataset.swapType;
+          const base = (activeMealPlan[dayObj.id] || []).find(x => x.id === id);
+          swapMeal(id, type, base ? base.title : '');
+        });
+      });
+
+      listEl.querySelectorAll('.reset-swap-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          resetSwappedMeal(btn.dataset.resetSwapId);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // TAB 2: GROCERY & BATCH PREP RENDER
+    // =========================================================================
+    function renderGroceryView() {
+      const allGroceryItems = activeGroceryCategories.flatMap(c => c.items);
+      const checkedGroceryCount = allGroceryItems.filter(i => state.checkedGroceries[i.id]).length;
+      const checkedPrepCount = PREP_STEPS.filter(p => state.checkedPrep[p.id]).length;
+
+      document.getElementById('groceryCountPill').textContent = `${checkedGroceryCount}/${allGroceryItems.length}`;
+      document.getElementById('prepCountPill').textContent = `${checkedPrepCount}/${PREP_STEPS.length}`;
+
+      const isGrocery = state.grocerySubTab === 'grocery';
+      const subG = document.getElementById('subTabGrocery');
+      const subP = document.getElementById('subTabPrep');
+      subG.className = `min-h-[48px] rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 ${isGrocery ? 'bg-emerald-500/15 text-emerald-300' : 'text-slate-400 hover:text-slate-200'}`;
+      subP.className = `min-h-[48px] rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 ${!isGrocery ? 'bg-emerald-500/15 text-emerald-300' : 'text-slate-400 hover:text-slate-200'}`;
+      document.getElementById('panelGrocery').classList.toggle('hidden', !isGrocery);
+      document.getElementById('panelPrep').classList.toggle('hidden', isGrocery);
+
+      if (state.activeTab === 'grocery') {
+        document.getElementById('headerActionLabel').textContent = isGrocery ? 'Reset List' : 'Reset Prep';
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        const active = chip.dataset.filter === state.groceryFilter;
+        chip.className = `filter-chip min-h-[40px] px-3.5 rounded-full text-xs font-semibold border transition ${
+          active
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : 'bg-surface-card text-slate-300 border-surface-border hover:border-slate-500'
+        }`;
+      });
+
+      const catEl = document.getElementById('groceryCategories');
+      const renderedCats = activeGroceryCategories.map(cat => {
+        const filteredItems = cat.items.filter(item => {
+          const checked = !!state.checkedGroceries[item.id];
+          if (state.groceryFilter === 'remaining') return !checked;
+          if (state.groceryFilter === 'checked') return checked;
+          return true;
+        });
+
+        if (filteredItems.length === 0) return '';
+
+        const catDone = cat.items.filter(i => state.checkedGroceries[i.id]).length;
+        return `
+          <div class="bg-surface-card border border-surface-border rounded-3xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-surface-border/70 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="${cat.icon}" class="w-4 h-4 ${cat.color}"></i>
+                <h3 class="text-sm font-semibold text-slate-100">${cat.name}</h3>
+              </div>
+              <span class="text-xs font-medium text-slate-400">${catDone}/${cat.items.length}</span>
+            </div>
+            <div class="divide-y divide-surface-border/50">
+              ${filteredItems.map(item => {
+                const checked = !!state.checkedGroceries[item.id];
+                return `
+                  <button type="button" data-grocery-id="${item.id}"
+                    class="grocery-item w-full min-h-[58px] px-4 py-2.5 flex items-start gap-3 text-left transition ${checked ? 'bg-[#121F1B]/60' : 'hover:bg-surface-elevated/50'}">
+                    <span class="check-pop w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition ${
+                      checked ? 'bg-emerald-400 border-emerald-400 text-slate-950' : 'border-slate-500 bg-surface-elevated/60 text-transparent'
+                    }">
+                      <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                    </span>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <span class="text-sm font-medium ${checked ? 'line-through text-slate-500' : 'text-slate-100'}">${item.name}</span>
+                        <span class="text-xs font-semibold shrink-0 ${checked ? 'text-slate-500' : 'text-emerald-300'}">${item.qty}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${item.reuse ? item.reuse : ''}</p>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      catEl.innerHTML = renderedCats || `
+        <div class="bg-surface-card border border-surface-border rounded-3xl p-6 text-center text-sm text-slate-400">
+          No items match this filter.
+        </div>
+      `;
+
+      catEl.querySelectorAll('.grocery-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.groceryId;
+          state.checkedGroceries[id] = !state.checkedGroceries[id];
+          saveState();
+          renderGroceryView();
+        });
+      });
+
+      const prepPct = Math.round((checkedPrepCount / PREP_STEPS.length) * 100);
+      document.getElementById('prepProgressBar').style.width = `${prepPct}%`;
+
+      const prepEl = document.getElementById('prepSteps');
+      prepEl.innerHTML = PREP_STEPS.map((step, idx) => {
+        const done = !!state.checkedPrep[step.id];
+        return `
+          <button type="button" data-prep-id="${step.id}"
+            class="prep-item tap-card w-full text-left rounded-3xl border p-4 flex items-start gap-3 transition ${
+              done ? 'bg-[#121F1B] border-emerald-500/35' : 'bg-surface-card border-surface-border hover:border-slate-600'
+            }">
+            <span class="check-pop w-7 h-7 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 transition ${
+              done ? 'bg-emerald-400 border-emerald-400 text-slate-950' : 'border-slate-500 bg-surface-elevated/60 text-slate-300 text-xs font-bold'
+            }">
+              ${done ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : (idx + 1)}
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold ${done ? 'line-through text-slate-400' : 'text-slate-100'}">${step.title}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-surface-elevated text-amber-300 shrink-0">${step.time}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">${step.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      prepEl.querySelectorAll('.prep-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.prepId;
+          state.checkedPrep[id] = !state.checkedPrep[id];
+          saveState();
+          renderGroceryView();
+          if (state.checkedPrep[id]) showToast('Prep step done!');
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // TAB 3: INSIGHTS & CALCULATOR
+    // =========================================================================
+    function updateCalculator() {
+      const weightInput = document.getElementById('weightInput');
+      let rawVal = parseFloat(weightInput.value);
+      if (!Number.isFinite(rawVal) || rawVal <= 0) rawVal = state.weightUnit === 'lbs' ? 165 : 75;
+      state.weightValue = rawVal;
+
+      const weightKg = state.weightUnit === 'lbs' ? rawVal / 2.20462 : rawVal;
+      const minFactor = state.goalMode === 'strength' ? 1.4 : 1.2;
+      const maxFactor = 1.6;
+
+      const low = Math.round(weightKg * minFactor);
+      const high = Math.round(weightKg * maxFactor);
+      const perLow = Math.round(low / 4);
+      const perHigh = Math.round(high / 4);
+
+      document.getElementById('weightUnitText').textContent = state.weightUnit;
+      document.getElementById('calcDailyRange').textContent = `${low}–${high} g`;
+      document.getElementById('calcPerMeal').textContent = `${perLow}–${perHigh} g`;
+
+      document.getElementById('unitLbs').className = `unit-btn min-h-[34px] px-3 rounded-full text-xs font-semibold transition ${state.weightUnit === 'lbs' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}`;
+      document.getElementById('unitKg').className = `unit-btn min-h-[34px] px-3 rounded-full text-xs font-semibold transition ${state.weightUnit === 'kg' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}`;
+
+      saveState();
+    }
+
+    function renderResearchCards() {
+      const container = document.getElementById('researchCards');
+      container.innerHTML = RESEARCH_INSIGHTS.map(card => `
+        <article class="bg-surface-card border border-surface-border rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-[15px] font-semibold text-slate-100 leading-snug">${card.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${card.tagClass}">${card.tag}</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-slate-300 leading-relaxed">
+            ${card.bullets.map(b => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 mt-1.5"></span>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div class="pt-2 border-t border-surface-border/70 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-400 truncate">${card.source}</span>
+            <a href="${card.url}" target="_blank" rel="noopener noreferrer"
+              class="min-h-[38px] px-3 rounded-full bg-surface-elevated hover:bg-emerald-500/20 text-emerald-300 text-xs font-semibold inline-flex items-center gap-1 shrink-0 transition">
+              Read source
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderProteinChart() {
+      const canvas = document.getElementById('proteinChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      if (proteinChartInstance) proteinChartInstance.destroy();
+      proteinChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['Breakfast', 'Lunch', 'Dinner', 'Snack'],
+          datasets: [
+            {
+              label: 'This Plan (Even Spread)',
+              data: [34, 38, 39, 21],
+              backgroundColor: 'rgba(52, 211, 153, 0.85)',
+              borderRadius: 8,
+              borderSkipped: false
+            },
+            {
+              label: 'Typical Skewed Day',
+              data: [12, 25, 68, 5],
+              backgroundColor: 'rgba(148, 163, 184, 0.38)',
+              borderRadius: 8,
+              borderSkipped: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#CBD5E1', boxWidth: 12, font: { size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: '#0F1419',
+              titleColor: '#F8FAFC',
+              bodyColor: '#CBD5E1',
+              borderColor: '#334155',
+              borderWidth: 1,
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}g protein`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#94A3B8', font: { size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              max: 80,
+              grid: { color: 'rgba(148, 163, 184, 0.12)' },
+              ticks: {
+                color: '#94A3B8',
+                font: { size: 11 },
+                callback: (v) => `${v}g`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // INIT & EVENT BINDINGS
+    // =========================================================================
+    function init() {
+      // Bottom nav tabs
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderNavigation();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Meals Day / All 7 Days toggle
+      document.querySelectorAll('[data-meals-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mealsViewMode = btn.dataset.mealsMode;
+          saveState();
+          renderMealsView();
+          renderNavigation();
+        });
+      });
+
+      // Meal-type filter pills (All / Breakfast / Lunch / Dinner / Snack)
+      document.querySelectorAll('.meal-filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mealTypeFilter = btn.dataset.mealFilter;
+          saveState();
+          renderMealsView();
+        });
+      });
+
+      // Header contextual reset button
+      document.getElementById('headerActionBtn').addEventListener('click', () => {
+        if (state.activeTab === 'meals') {
+          if (state.mealsViewMode === 'week') {
+            openConfirmModal(
+              'Reset entire week?',
+              'This will uncheck all 28 meals across Monday through Sunday.',
+              'Reset Week',
+              () => {
+                state.completedMeals = {};
+                state.swappedMeals = {};
+                saveState();
+                renderMealsView();
+                showToast('Week reset');
+              }
+            );
+          } else {
+            const dayName = (DAYS.find(d => d.id === state.selectedDay) || DAYS[0]).name;
+            openConfirmModal(
+              `Reset ${dayName}?`,
+              `This will uncheck all 4 meals for ${dayName}. Other days stay saved.`,
+              'Reset Day',
+              () => {
+                (activeMealPlan[state.selectedDay] || []).forEach(m => { delete state.completedMeals[m.id]; });
+                saveState();
+                renderMealsView();
+                showToast(`${dayName} reset`);
+              }
+            );
+          }
+        } else if (state.activeTab === 'grocery') {
+          if (state.grocerySubTab === 'grocery') {
+            openConfirmModal(
+              'Clear grocery checkmarks?',
+              'All checked items in your grocery list will move back to To Buy.',
+              'Uncheck All',
+              () => {
+                state.checkedGroceries = {};
+                saveState();
+                renderGroceryView();
+                showToast('Grocery list cleared');
+              }
+            );
+          } else {
+            openConfirmModal(
+              'Reset batch prep checklist?',
+              'All 6 Sunday batch-prep steps will be unchecked.',
+              'Reset Prep',
+              () => {
+                state.checkedPrep = {};
+                saveState();
+                renderGroceryView();
+                showToast('Prep checklist reset');
+              }
+            );
+          }
+        }
+      });
+
+      // Grocery subtabs
+      document.querySelectorAll('[data-subtab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.grocerySubTab = btn.dataset.subtab;
+          saveState();
+          renderGroceryView();
+        });
+      });
+
+      // Grocery filter chips
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.groceryFilter = chip.dataset.filter;
+          saveState();
+          renderGroceryView();
+        });
+      });
+
+      document.getElementById('clearGroceryBtn').addEventListener('click', () => {
+        openConfirmModal(
+          'Uncheck all groceries?',
+          'Ready to start a fresh shopping trip?',
+          'Uncheck All',
+          () => {
+            state.checkedGroceries = {};
+            saveState();
+            renderGroceryView();
+            showToast('All grocery items unchecked');
+          }
+        );
+      });
+
+      document.getElementById('resetPrepBtn').addEventListener('click', () => {
+        openConfirmModal(
+          'Reset batch prep steps?',
+          'All 6 weekend prep steps will be marked incomplete.',
+          'Reset',
+          () => {
+            state.checkedPrep = {};
+            saveState();
+            renderGroceryView();
+            showToast('Batch prep reset');
+          }
+        );
+      });
+
+      // Protein calculator
+      const weightInput = document.getElementById('weightInput');
+      const goalSelect = document.getElementById('goalSelect');
+      weightInput.value = state.weightValue;
+      goalSelect.value = state.goalMode;
+
+      weightInput.addEventListener('input', updateCalculator);
+      goalSelect.addEventListener('change', () => {
+        state.goalMode = goalSelect.value;
+        updateCalculator();
+      });
+
+      document.getElementById('unitLbs').addEventListener('click', () => {
+        if (state.weightUnit === 'lbs') return;
+        state.weightUnit = 'lbs';
+        weightInput.value = Math.round((parseFloat(weightInput.value) || 75) * 2.20462);
+        updateCalculator();
+      });
+
+      document.getElementById('unitKg').addEventListener('click', () => {
+        if (state.weightUnit === 'kg') return;
+        state.weightUnit = 'kg';
+        weightInput.value = Math.round((parseFloat(weightInput.value) || 165) / 2.20462);
+        updateCalculator();
+      });
+
+      // Modal events
+      document.getElementById('modalCancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('modalConfirm').addEventListener('click', () => {
+        const cb = modalCallback;
+        closeConfirmModal();
+        if (cb) cb();
+      });
+      document.getElementById('confirmModal').addEventListener('click', (e) => {
+        if (e.target.id === 'confirmModal') closeConfirmModal();
+      });
+
+      // Refresh live CSV button
+      document.getElementById('refreshSyncBtn').addEventListener('click', () => {
+        syncFromSheets(true);
+      });
+
+      // Hydrate from localStorage cache immediately for instant offline-first load
+      const cachedSheet = loadSheetCache();
+      if (cachedSheet && cachedSheet.mealPlan && cachedSheet.groceryCategories) {
+        activeMealPlan = cachedSheet.mealPlan;
+        activeGroceryCategories = cachedSheet.groceryCategories;
+        syncMeta = { mode: 'cached', updatedAt: cachedSheet.updatedAt || null, syncing: false };
+      }
+
+      // Initial render
+      renderSyncStatus();
+      renderMealsView();
+      renderGroceryView();
+      renderResearchCards();
+      updateCalculator();
+      renderNavigation();
+      if (window.lucide) lucide.createIcons();
+
+      // Auto-sync live Google Sheet CSV on load
+      syncFromSheets(false);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
